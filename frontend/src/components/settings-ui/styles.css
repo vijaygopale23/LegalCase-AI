@@ -1,0 +1,139 @@
+:is(.citizen-settings, .advocate-settings) { @apply mx-auto w-full min-w-0 max-w-7xl px-4 py-8 sm:px-6 lg:px-10; }
+.portal-layout .portal-content:has(> :is(.citizen-settings, .advocate-settings)) { @apply px-0 pt-0; }
+.portal-layout :is(.citizen-settings, .advocate-settings) .page-heading { @apply mb-6; }
+.portal-layout :is(.citizen-settings, .advocate-settings) .page-heading h1 { @apply text-3xl font-semibold leading-tight tracking-tight text-slate-900; }
+.settings-layout { @apply grid min-w-0 gap-8 lg:grid-cols-[240px_minmax(0,1fr)]; }
+.settings-content { @apply grid min-w-0 gap-6; }
+.settings-middle { @apply grid min-w-0 items-stretch gap-6 xl:grid-cols-2; }
+.settings-jumps {
+  @apply sticky top-0 z-20 flex min-w-0 gap-1.5 self-start overflow-x-auto rounded-2xl border border-slate-200 bg-white p-2 shadow-sm lg:top-24 lg:flex-col lg:overflow-visible;
+  scrollbar-width: thin;
+}
+:is(.citizen-settings, .advocate-settings) .settings-jumps a {
+  @apply relative isolate flex w-auto shrink-0 items-center gap-2.5 whitespace-nowrap rounded-xl px-3 py-2.5 text-sm font-medium text-slate-700 lg:w-full lg:whitespace-normal;
+}
+:is(.citizen-settings, .advocate-settings) .settings-jumps a:hover { @apply bg-slate-50 no-underline; }
+:is(.citizen-settings, .advocate-settings) .settings-jumps a[aria-current] { @apply text-blue-800; }
+.settings-jumps svg { @apply shrink-0; }
+.settings-nav-pill { @apply pointer-events-none absolute inset-0 -z-10 rounded-xl border-l-4 border-blue-600 bg-blue-50; }
+
+:is(.citizen-settings, .advocate-settings) .settings-card {
+  @apply relative isolate min-w-0 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:p-8;
+  overflow-wrap: anywhere;
+}
+.settings-card > [id], .settings-card #settings-photo { @apply scroll-mt-24; }
+:is(.citizen-settings, .advocate-settings) .settings-card h2 { @apply mb-5 flex items-center gap-3 text-xl font-semibold leading-tight text-slate-900; }
+.settings-section-icon { @apply grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-blue-50 text-blue-700; }
+.settings-profile-grid { @apply grid min-w-0 gap-8 lg:grid-cols-[220px_minmax(0,1fr)]; }
+.settings-profile-grid > .panel { container-type: inline-size; }
+:is(.citizen-settings, .advocate-settings) .settings-card .panel {
+  @apply min-w-0 border-0 bg-transparent p-0 shadow-none;
+}
+:is(.citizen-settings, .advocate-settings) #settings-photo { @apply min-w-0 lg:border-r lg:border-slate-100 lg:pr-6; }
+:is(.citizen-settings, .advocate-settings) #settings-photo h2 { @apply justify-center text-base; }
+:is(.citizen-settings, .advocate-settings) .settings-photo-picker { @apply relative flex cursor-pointer flex-col items-center gap-3; }
+.settings-avatar {
+  @apply relative mx-auto grid h-28 w-28 shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br from-blue-50 to-blue-200 text-3xl font-semibold text-blue-800 ring-4 ring-blue-50;
+}
+.settings-avatar img { @apply h-full w-full object-cover; }
+.settings-camera { @apply pointer-events-none absolute inset-0 grid place-items-center bg-slate-900/50 text-white opacity-0; }
+.settings-photo-picker:is(:hover, :focus-within) .settings-camera { @apply opacity-100; }
+.settings-photo-picker:is(:hover, :focus-within) .settings-avatar { @apply ring-blue-200; }
+:is(.citizen-settings, .advocate-settings) .settings-file {
+  @apply flex w-full min-w-0 items-center gap-2 rounded-xl border border-dashed border-blue-300 bg-blue-50 px-3 py-2 text-blue-700;
+}
+.settings-file svg { @apply shrink-0; }
+:is(.citizen-settings, .advocate-settings) .settings-file input[type=file] {
+  @apply m-0 min-h-0 min-w-0 border-0 bg-transparent p-0 text-xs text-slate-700;
+}
+.settings-file input::file-selector-button {
+  @apply mr-2 cursor-pointer rounded-lg border-0 bg-white px-2 py-1 text-xs font-semibold text-blue-700;
+}
+:is(.citizen-settings, .advocate-settings) .settings-photo-hint { @apply text-center text-xs font-medium text-slate-600; }
+:is(.citizen-settings, .advocate-settings) #settings-photo .phase-actions { @apply justify-center gap-2; }
+.settings-completeness { @apply mt-4 grid gap-1.5 text-center text-xs font-medium text-slate-600; }
+.settings-completeness-track { @apply block h-1.5 overflow-hidden rounded-full bg-blue-50; }
+.settings-completeness-track > span { @apply block h-full w-full origin-left rounded-full bg-blue-600; }
+
+:is(.citizen-settings, .advocate-settings) .form-stack { @apply min-w-0 gap-5; }
+:is(.citizen-settings, .advocate-settings) .form-stack .form-columns { @apply grid min-w-0 grid-cols-1 gap-5 sm:grid-cols-2; }
+:is(.citizen-settings, .advocate-settings) .form-stack label { @apply min-w-0 text-sm font-medium text-slate-800; }
+:is(.citizen-settings, .advocate-settings) .form-stack label:focus-within { @apply text-blue-700; }
+:is(.citizen-settings, .advocate-settings) .form-stack :is(input:not([type=file],[type=checkbox]), select) {
+  @apply mt-1.5 h-11 min-w-0 rounded-xl border-slate-300 px-3 py-0 text-[15px] text-slate-900;
+}
+.settings-field-decoration { @apply relative block; }
+.settings-field-decoration svg { @apply pointer-events-none absolute left-3 top-3.5 text-slate-500; }
+.settings-field-decoration:focus-within svg { @apply text-blue-700; }
+:is(.citizen-settings, .advocate-settings) .form-stack .settings-field-decoration input { @apply pl-10; }
+:is(.citizen-settings, .advocate-settings) .optional-label { @apply rounded-full bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600; }
+:is(.citizen-settings, .advocate-settings) .settings-card .button { @apply relative w-fit max-w-full justify-self-start overflow-hidden whitespace-normal rounded-xl px-3 text-sm; }
+:is(.citizen-settings, .advocate-settings) .settings-card .button-primary { @apply min-h-11; }
+:is(.citizen-settings, .advocate-settings) .settings-card .button-outline { @apply min-h-10; }
+:is(.citizen-settings, .advocate-settings) .settings-card .button:disabled { @apply translate-y-0; }
+
+.settings-preferences, .settings-privacy { @apply grid min-w-0 content-start gap-4; }
+:is(.citizen-settings, .advocate-settings) :is(.settings-preferences,.settings-privacy) h2 { @apply mb-0; }
+:is(.citizen-settings, .advocate-settings) .cit-text-setting { @apply relative flex cursor-pointer justify-between gap-3 rounded-xl bg-slate-50 p-4 text-sm font-medium text-slate-800; }
+:is(.citizen-settings, .advocate-settings) .cit-text-setting input { @apply h-px w-px; }
+.settings-toggle { @apply relative inline-flex h-6 w-11 shrink-0 items-center rounded-full bg-slate-500 p-0.5; }
+.settings-toggle > span { @apply block h-5 w-5 rounded-full bg-white shadow-sm; }
+:is(.citizen-settings, .advocate-settings) .cit-text-setting input:checked ~ .settings-toggle { @apply bg-blue-600; }
+:is(.citizen-settings, .advocate-settings) .cit-text-setting input:focus-visible ~ .settings-toggle { outline: 2px solid var(--blue); outline-offset: 2px; }
+:is(.citizen-settings, .advocate-settings) .settings-privacy p { @apply text-sm leading-6 text-slate-700; }
+.settings-info { @apply rounded-xl border border-blue-100 bg-blue-50 p-4; }
+:is(.citizen-settings, .advocate-settings) .settings-privacy .text-link { @apply w-fit gap-1.5 rounded-lg text-sm; }
+:is(.citizen-settings, .advocate-settings) .settings-privacy .text-link svg { @apply shrink-0; }
+
+:is(.citizen-settings, .advocate-settings) .settings-security .form-stack { @apply grid grid-cols-1 sm:grid-cols-3; }
+:is(.citizen-settings, .advocate-settings) .settings-security .form-stack .form-columns { display: contents; }
+:is(.citizen-settings, .advocate-settings) .settings-security .form-stack > :is(p, button) { @apply col-span-full; }
+:is(.citizen-settings, .advocate-settings) .settings-security .workspace-editor { @apply mt-6 space-y-3 border-t border-slate-200 pt-5; }
+:is(.citizen-settings, .advocate-settings) .settings-security h3 { @apply text-base font-semibold text-slate-900; }
+:is(.citizen-settings, .advocate-settings) .settings-security li { @apply text-sm text-slate-700; }
+
+:is(.citizen-settings, .advocate-settings) :is(button,a,input,select,textarea,summary):focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+:is(.citizen-settings, .advocate-settings) .form-stack :is(input:not([type=checkbox]), select):focus-visible { @apply ring-4 ring-blue-100; }
+:is(.citizen-settings, .advocate-settings) .feedback { @apply text-sm; }
+@container (max-width: 340px) {
+  :is(.citizen-settings, .advocate-settings) .settings-profile-grid .form-stack .form-columns { @apply grid-cols-1; }
+}
+@media (max-width: 1023px) {
+  .settings-card > [id], .settings-card #settings-photo { scroll-margin-top: 8rem; }
+  :is(.citizen-settings, .advocate-settings) #settings-photo { @apply mx-auto w-full max-w-xs; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .settings-camera { transition: opacity 200ms ease; }
+  :is(.citizen-settings, .advocate-settings) .settings-card .button:enabled { transition: transform 160ms ease; }
+  :is(.citizen-settings, .advocate-settings) .settings-card .button:enabled:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgb(37 99 235 / .18); }
+  :is(.citizen-settings, .advocate-settings) .settings-card .button:enabled:active { transform: scale(.98); }
+  :is(.citizen-settings, .advocate-settings) .settings-card .button:enabled::after {
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white/30 to-transparent content-[''];
+    opacity: 0;
+  }
+  :is(.citizen-settings, .advocate-settings) .settings-card .button:enabled:hover::after { animation: settings-shine 550ms ease-out; }
+  :is(.citizen-settings, .advocate-settings) .feedback { animation: settings-feedback 200ms ease-out both; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .settings-card::before {
+    @apply pointer-events-none absolute -inset-px -z-10 rounded-2xl content-[''];
+    background: radial-gradient(circle at var(--settings-x, 50%) var(--settings-y, 50%), rgb(37 99 235 / .07), transparent 13rem);
+    opacity: 0;
+    transition: opacity 200ms ease;
+  }
+  .settings-card:hover::before { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.citizen-settings, .advocate-settings) .button:active:not(:disabled) { transform: none; }
+}
+@keyframes settings-shine {
+  from { opacity: .75; transform: translateX(-110%) skewX(-16deg); }
+  to { opacity: 0; transform: translateX(350%) skewX(-16deg); }
+}
+@keyframes settings-feedback {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}

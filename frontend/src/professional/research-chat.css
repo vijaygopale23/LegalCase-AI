@@ -1,0 +1,191 @@
+.research-page {
+  @apply flex min-h-0 min-w-0 flex-col text-slate-800;
+  --research-drawer-duration: 240ms;
+}
+.portal-layout .research-page .page-heading { @apply mb-4 shrink-0; }
+.portal-layout .research-page .page-heading h1 { @apply text-2xl font-semibold leading-tight tracking-tight text-slate-900 lg:text-3xl; }
+.portal-layout .research-page .studio-chat-layout {
+  @apply relative grid min-h-0 min-w-0 flex-1 grid-cols-1 items-stretch gap-4 lg:grid-cols-[300px_minmax(0,1fr)] lg:gap-6;
+}
+.research-page .chat-shell :is(.studio-history, .research-stage) {
+  @apply h-full min-h-0 min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white p-0 shadow-sm;
+}
+.research-page .chat-shell .studio-history { @apply flex max-h-none flex-col gap-3 p-3; }
+.research-page .studio-history > ul { @apply min-h-0 flex-1 gap-1 overflow-auto overscroll-contain p-1; align-content: start; }
+.research-page .studio-history > .muted { @apply px-2 py-1 text-sm; }
+.research-page .studio-history > label { @apply gap-1.5 px-1 text-xs font-medium text-slate-600; }
+.research-page .research-new { @apply h-10 w-full justify-center rounded-xl border border-blue-200 bg-blue-50 text-sm font-medium text-blue-700; }
+.research-page .research-new:hover { @apply bg-blue-100; }
+.research-search { @apply relative block; }
+.research-search svg { @apply pointer-events-none absolute left-3 top-3 text-slate-500; }
+.research-page .research-search input {
+  @apply m-0 h-10 w-full min-w-0 rounded-xl border border-slate-200 bg-slate-50 py-0 pl-9 pr-3 text-sm text-slate-900;
+}
+.research-page .chat-shell .studio-history li { @apply relative block min-w-0 rounded-xl p-0; }
+.research-page .studio-history li:hover { @apply bg-slate-50; }
+.research-active-thread { @apply pointer-events-none absolute inset-0 rounded-xl border-l-4 border-blue-600 bg-blue-50; }
+.research-page .chat-shell .studio-history .chat-history-entry {
+  @apply relative block min-w-0 truncate rounded-xl bg-transparent px-3 py-2.5 text-sm font-normal text-slate-700;
+}
+.research-page .chat-shell .studio-history .chat-history-entry[aria-current] { @apply font-medium text-slate-900; }
+
+.research-page .chat-shell .research-stage { @apply flex flex-col; }
+.research-page .research-stage .research-title {
+  @apply flex min-h-16 shrink-0 flex-nowrap items-center gap-2 border-b border-slate-200 px-3 py-2 sm:px-5;
+}
+.research-page .research-title h2 { @apply min-w-0 truncate text-base font-semibold text-slate-900 lg:text-lg; }
+.research-page .research-title .phase-actions { @apply shrink-0 flex-nowrap gap-1; }
+.research-page .research-title .button {
+  @apply min-h-8 rounded-lg border-transparent bg-transparent px-2 py-1 text-xs font-medium text-blue-700 shadow-none sm:text-sm;
+}
+.research-page .research-title .button:hover { @apply bg-blue-50; }
+.research-stage > .feedback { @apply mx-4 my-2 shrink-0; }
+.research-rename { @apply mx-4 my-2 max-h-[28%] shrink-0 overflow-auto rounded-xl border border-slate-200 bg-slate-50 p-3; }
+
+.research-page .research-stage .chat-transcript {
+  @apply flex min-h-0 flex-1 flex-col gap-6 overflow-y-auto overflow-x-hidden overscroll-contain px-4 py-6 sm:px-6;
+  max-height: none;
+  overflow-wrap: anywhere;
+}
+.research-page .research-stage .chat-transcript:empty { display: flex; }
+.research-page .research-stage:has(.research-pending-first) .chat-transcript:empty { display: none; }
+.research-stage .chat-transcript > * { @apply mx-auto w-full max-w-3xl shrink-0; }
+.research-stage .chat-transcript > button { @apply w-fit; }
+.research-page .research-stage .chat-turn { @apply block p-0; animation: none; }
+.research-message { @apply grid min-w-0 gap-4; }
+.research-page .research-stage .chat-question {
+  @apply m-0 max-w-[80%] rounded-2xl rounded-br-md bg-blue-600 px-4 py-2.5 text-[15px] leading-relaxed text-white;
+}
+.research-reply { @apply flex w-full min-w-0 items-start gap-2.5 sm:gap-3; }
+.research-avatar { @apply grid h-8 w-8 shrink-0 place-items-center rounded-full bg-blue-50 text-blue-700; }
+.research-reply-content { @apply min-w-0 flex-1; overflow-wrap: anywhere; }
+.research-page .research-stage .studio-answer { @apply max-w-none gap-4 text-[15px] leading-7 text-slate-800; }
+.research-page .research-stage .studio-answer > section { @apply min-w-0 border-0 p-0; }
+.research-page .studio-answer h3 { @apply m-0 text-base font-semibold leading-snug text-slate-900; }
+.research-page .studio-answer h4 { @apply mt-3 font-semibold text-slate-900; }
+.research-page .studio-answer p { @apply mb-3 mt-0; line-height: inherit; }
+.research-page .studio-answer :is(ol, ul) { @apply my-3; }
+.research-page .studio-answer blockquote { @apply my-3 rounded-r-lg border-l-2 border-blue-400 bg-slate-50 px-3 py-2; }
+.research-page .studio-answer .chat-answer-meta {
+  @apply m-0 w-fit gap-1.5 rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium leading-5 text-slate-600;
+}
+.research-page .studio-answer .chat-privacy { @apply m-0 text-xs leading-5 text-slate-600; }
+.research-page .studio-answer .studio-judgment { @apply my-3 gap-2; }
+.research-citations { @apply mt-2 flex flex-wrap items-center gap-2; }
+.research-page .research-citations > .chat-tool {
+  @apply min-h-8 rounded-xl border border-slate-200 bg-slate-50 px-3 py-1 text-sm font-medium text-slate-700;
+}
+.research-page .research-citations > .chat-tool:hover { @apply border-blue-400 bg-blue-50; }
+.research-page .chat-source-count { @apply rounded-full bg-white px-1.5 text-xs text-slate-700; }
+.research-page .research-answer-actions { @apply mt-3 flex-wrap gap-2; }
+.research-page .research-answer-actions :is(.chat-tool, .button) {
+  @apply min-h-8 max-w-full whitespace-normal rounded-lg border-transparent bg-transparent px-2.5 py-1 text-left text-sm font-medium text-slate-600 shadow-none;
+}
+.research-page .research-answer-actions :is(.chat-tool, .button):hover { @apply bg-slate-100 text-slate-900; }
+.research-page .research-reply :is(.professional-source, .xai-content > details, .studio-save) {
+  @apply rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm;
+}
+.research-page .research-reply .studio-save { @apply mt-3; }
+.research-page .research-stage .research-pending { @apply mx-auto w-full max-w-3xl shrink-0 overflow-y-auto px-4 pb-2 sm:px-6; max-height: 30%; }
+.research-page .research-stage .research-pending-first { @apply my-auto; max-height: 65%; }
+.research-loading { @apply flex min-h-8 items-center gap-2 text-sm text-slate-600; }
+.research-typing-dots { @apply inline-flex shrink-0 gap-1; }
+.research-typing-dots i { @apply h-1.5 w-1.5 rounded-full bg-blue-600 opacity-60; }
+
+.research-page .research-landing { @apply m-auto grid w-full max-w-3xl justify-items-center gap-3 p-1 text-center; }
+.research-landing-icon { @apply grid h-16 w-16 place-items-center rounded-2xl bg-blue-50 text-blue-700; }
+.research-page .research-landing h2 { @apply text-3xl font-semibold leading-tight tracking-tight text-slate-900; }
+.research-page .research-landing > p { @apply max-w-xl text-base text-slate-600; }
+.research-page .research-landing .chat-suggestions { @apply mt-2 w-full auto-rows-fr grid-cols-1 gap-3 sm:grid-cols-2; }
+.research-page .research-landing .chat-suggestions button {
+  @apply relative h-full min-w-0 rounded-2xl border-slate-200 bg-white p-4 pr-9 text-left text-[15px] leading-snug text-slate-800;
+}
+.research-page .research-landing .chat-suggestions button:is(:hover, :focus-visible) { @apply border-blue-400 bg-blue-50/50 shadow-sm; }
+.research-landing .chat-suggestions svg { @apply pointer-events-none absolute right-3 top-3 text-blue-700 opacity-0; }
+.research-landing .chat-suggestions button:is(:hover, :focus-visible) svg { opacity: 1; }
+
+.research-compose-dock { @apply sticky bottom-0 z-10 shrink-0 bg-gradient-to-b from-white/0 to-white px-4 pb-4 pt-2 sm:px-6; }
+.research-page .research-stage .studio-composer { @apply mx-auto my-0 w-full max-w-3xl gap-0 rounded-2xl border-slate-300 p-0 shadow-sm; }
+.research-page .research-stage .studio-composer:focus-within { @apply border-blue-500 ring-4 ring-blue-100; }
+.research-page .studio-composer .research-modes { @apply m-0 flex flex-wrap items-end gap-x-4 gap-y-2 px-3 pt-3; }
+.research-page .research-modes label { @apply flex min-w-0 max-w-full flex-wrap items-center gap-1.5 text-xs font-medium text-slate-600; }
+.research-select { @apply relative block min-w-0 max-w-full; }
+.research-select svg { @apply pointer-events-none absolute right-2.5 top-2.5 text-slate-500; }
+.research-page .studio-composer .research-select select {
+  @apply m-0 h-9 min-h-9 w-auto max-w-full appearance-none truncate rounded-lg border border-slate-300 bg-white py-0 pl-2.5 pr-8 text-sm text-slate-800;
+}
+.research-page .studio-composer textarea {
+  @apply m-0 block min-h-14 w-full resize-none rounded-2xl border-0 bg-transparent p-3 text-[15px] leading-relaxed shadow-none;
+  field-sizing: content;
+  max-height: min(200px, 32dvh);
+}
+.research-page .studio-composer .chat-composer-footer { @apply gap-2 px-3 pb-3; }
+.research-page .studio-composer .chat-privacy { @apply inline-flex items-center gap-1.5 text-xs text-slate-600; }
+.portal-layout .research-page .studio-composer .research-send {
+  @apply h-10 min-h-10 rounded-xl border-blue-600 bg-blue-600 px-3 text-sm font-medium text-white;
+}
+.portal-layout .research-page .studio-composer .research-send:hover:not(:disabled) { @apply border-blue-700 bg-blue-700; }
+.portal-layout .research-page .studio-composer .research-send:disabled {
+  @apply border-blue-200 bg-blue-100 text-slate-600 opacity-100 shadow-none;
+}
+
+.research-page :is(button, a, input, textarea, select, summary):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.research-page .studio-composer textarea:focus-visible { outline-offset: -3px; }
+.research-page :is(.chat-transcript, .studio-history > ul, .research-rename, .research-pending) {
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+.research-page :is(.chat-transcript, .studio-history > ul)::-webkit-scrollbar { width: 7px; }
+.research-page :is(.chat-transcript, .studio-history > ul)::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.research-mobile-header, .research-scrim { display: none; }
+
+@media (min-width: 1024px) {
+  .portal-layout .portal-content:has(> .research-page) {
+    padding-block: 0;
+    height: calc(100dvh - var(--topbar-h, max(4rem, 66px)));
+    display: flex;
+    flex-direction: column;
+  }
+  .research-page { @apply flex-1 py-4; }
+}
+@media (max-width: 1023px) {
+  .portal-layout .research-page .studio-chat-layout {
+    flex: none;
+    height: max(29rem, calc(100dvh - 12rem));
+    overflow: hidden;
+  }
+  .research-page .chat-shell .studio-history {
+    @apply absolute inset-y-0 left-0 z-30 w-[min(300px,85%)] shadow-lg;
+    top: 2.75rem;
+    height: auto;
+    visibility: hidden;
+    transform: translateX(-100%);
+    transition: transform var(--research-drawer-duration) ease, visibility 0s linear var(--research-drawer-duration);
+  }
+  .research-page .chat-shell .studio-history.chat-sidebar-open { visibility: visible; transform: none; transition-delay: 0s; }
+  .research-mobile-header { @apply absolute left-3 top-1 z-30 flex h-9 items-center; }
+  .research-mobile-header .chat-history-toggle { @apply flex min-h-8 rounded-lg px-2 text-xs text-blue-700; }
+  .research-page .chat-shell .research-stage { @apply pt-11; }
+  .research-page .research-scrim {
+    @apply pointer-events-none absolute inset-x-0 bottom-0 top-11 z-20 block rounded-b-2xl bg-slate-900/20 opacity-0;
+    transition: opacity var(--research-drawer-duration) ease;
+  }
+  .research-page .research-scrim.is-open { @apply pointer-events-auto opacity-100; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .research-landing .chat-suggestions svg { transition: opacity 150ms ease; }
+  .research-page .research-send { transition: transform 150ms ease; }
+  .research-page .research-send:hover:not(:disabled) { transform: translateY(-1px); }
+  .research-page .research-send:active:not(:disabled) { transform: scale(.97); }
+  .research-typing-dots i { animation: research-typing-pulse 1.2s ease-in-out infinite; }
+  .research-typing-dots i:nth-child(2) { animation-delay: 140ms; }
+  .research-typing-dots i:nth-child(3) { animation-delay: 280ms; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .research-page { --research-drawer-duration: 0s; }
+  .research-page .research-send:active:not(:disabled) { transform: none; }
+}
+@keyframes research-typing-pulse {
+  0%, 100% { opacity: .45; transform: translateY(0); }
+  50% { opacity: 1; transform: translateY(-2px); }
+}

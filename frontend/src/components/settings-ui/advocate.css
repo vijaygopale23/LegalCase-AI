@@ -1,0 +1,93 @@
+.advocate-settings .settings-profile-grid { @apply items-start; }
+.advocate-settings .advocate-photo-trigger { @apply cursor-pointer; }
+.advocate-settings .advocate-photo-caption { @apply text-center text-xs font-medium text-slate-600; }
+.advocate-settings #settings-photo .phase-actions { @apply flex flex-wrap justify-center gap-2; }
+.advocate-settings #settings-photo .phase-actions .button { @apply w-auto; }
+.advocate-settings .settings-photo-picker .settings-file {
+  @apply relative flex min-h-[64px] w-full cursor-pointer flex-wrap justify-center gap-1.5 py-3;
+}
+.advocate-settings .settings-photo-picker .settings-file input[type=file] { @apply sr-only; }
+.advocate-settings .settings-photo-picker .settings-file:focus-within { outline: 2px solid var(--blue); outline-offset: 2px; }
+.advocate-upload-button { @apply inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-white px-2 py-1 text-xs font-semibold text-blue-700; }
+.advocate-upload-name { @apply block w-full max-w-full truncate text-center text-xs text-slate-700; }
+.advocate-settings .settings-photo-picker:has(input:focus-visible) .settings-avatar { @apply ring-blue-200; }
+.advocate-settings .settings-avatar {
+  @apply border-2 border-transparent ring-blue-100;
+  background: linear-gradient(135deg, #eff6ff, #dbeafe) padding-box,
+    linear-gradient(135deg, #bfdbfe, #60a5fa) border-box;
+}
+.advocate-settings .settings-profile-grid .form-columns textarea[name=introduction] { @apply min-h-[140px] resize-none rounded-xl text-[15px]; }
+.advocate-settings .form-stack .settings-field-decoration :is(input, select) { @apply w-full min-w-0 pl-11; }
+.advocate-settings .form-stack .settings-field-decoration select { @apply appearance-none pr-10; }
+.advocate-settings .form-stack .settings-field-decoration > svg {
+  @apply pointer-events-none absolute left-4 top-1/2 -translate-y-1/2;
+}
+.advocate-settings .form-stack .settings-field-decoration > .advocate-field-chevron { @apply left-auto right-3; }
+.advocate-settings .form-stack .advocate-profile-email { @apply sm:col-span-2; }
+.advocate-settings .form-stack .advocate-profile-email input { @apply text-sm; }
+.advocate-settings .settings-card .advocate-profile-title { @apply mb-5 flex flex-wrap items-center gap-x-3 gap-y-2; }
+.advocate-settings .settings-card .advocate-profile-title h2 { @apply mb-0; }
+.advocate-settings .advocate-settings-verification .status-badge { @apply relative isolate overflow-hidden px-3 py-1 text-xs; }
+.advocate-settings .advocate-settings-verification .status-open { @apply bg-blue-50 text-blue-800 ring-1 ring-blue-200; }
+
+.advocate-completeness { @apply mt-4 flex items-center justify-center gap-2 text-xs font-medium text-slate-600; }
+.advocate-completeness-ring { @apply block h-10 w-10 shrink-0 fill-none; stroke-width: 3; }
+.advocate-ring-track { @apply stroke-slate-200; }
+.advocate-ring-progress { @apply stroke-blue-600; }
+
+.advocate-settings #settings-practice > .workspace-editor { @apply mt-0 border-0 p-0; }
+.advocate-settings #settings-practice :is(.settings-info, .advocate-settings-material > p) { @apply text-sm leading-6 text-slate-700; }
+.advocate-settings #settings-practice textarea { @apply min-h-[120px] resize-none rounded-xl text-[15px]; }
+.advocate-settings #settings-practice .workspace-options { @apply flex min-w-0 flex-wrap gap-2 border-0 p-0; }
+.advocate-settings #settings-practice legend { @apply mb-2 text-sm font-semibold text-slate-900; }
+.advocate-settings .workspace-options .advocate-settings-choice { @apply relative m-0 block max-w-full p-0; }
+.advocate-settings-choice > span {
+  @apply relative inline-flex max-w-full cursor-pointer items-center gap-1.5 rounded-full border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700;
+}
+.advocate-settings-choice > span > svg { @apply -ml-1 shrink-0 opacity-0; }
+.advocate-settings-choice:hover > span { @apply border-blue-400; }
+.advocate-settings-choice input:checked + span { @apply border-blue-600 bg-blue-600 text-white; }
+.advocate-settings-choice input:checked + span > svg { @apply opacity-100; }
+.advocate-settings-choice input:focus-visible + span,
+.advocate-settings-toggle input:focus-visible ~ .settings-toggle { outline: 2px solid var(--blue); outline-offset: 2px; }
+.advocate-settings .form-stack .advocate-settings-toggle {
+  @apply relative flex min-w-0 cursor-pointer items-center justify-between gap-3 rounded-xl bg-slate-50 p-4 text-sm font-medium text-slate-800;
+}
+.advocate-settings .advocate-settings-toggle input:checked ~ .settings-toggle { @apply bg-blue-600; }
+.advocate-settings .advocate-settings-toggle input:checked ~ .settings-toggle { --toggle-x: 20px; }
+.advocate-settings-toggle .settings-toggle > span { transform: translateX(var(--toggle-x, 0px)); }
+.advocate-settings .settings-card #settings-practice .button-primary { @apply h-11 px-6; }
+.advocate-settings .advocate-settings-material { @apply mt-6 rounded-xl border border-slate-200 bg-white p-4; }
+.advocate-settings-material summary { @apply flex list-none items-center justify-between gap-2 text-sm font-medium text-slate-800; }
+.advocate-settings-material summary::-webkit-details-marker { display: none; }
+.advocate-settings-material[open] summary svg { transform: rotate(180deg); }
+.advocate-settings-material[open] > p { @apply mb-3 mt-4; }
+.advocate-settings-material input[type=file] { @apply max-w-full text-sm; }
+
+.advocate-settings .settings-security.settings-card .advocate-settings-sessions {
+  @apply grid items-start gap-x-4 gap-y-3 rounded-xl border-0 bg-slate-50 p-4 sm:grid-cols-[minmax(0,1fr)_auto];
+}
+.advocate-settings-sessions > :not(button) { @apply col-start-1; }
+.advocate-settings-sessions > button { @apply sm:col-start-2 sm:row-start-1; }
+.advocate-settings { @apply relative isolate; }
+.advocate-settings::before {
+  @apply pointer-events-none absolute inset-0 -z-10 content-[''];
+  background-image: radial-gradient(circle, rgb(15 23 42 / .05) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+@media (min-width: 640px) and (max-width: 1199px) {
+  .advocate-settings .settings-security .button { @apply px-3; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .advocate-settings .advocate-settings-verification .status-open::after {
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 bg-gradient-to-r from-transparent via-white to-transparent content-[''];
+    animation: settings-shine 1s ease-out 250ms both;
+  }
+  .advocate-settings-choice input:checked + span > svg { animation: advocate-check-pop 180ms ease-out; }
+  /* Sampled spring, stiffness 500 and damping 30. The native checkbox remains the only state. */
+  .advocate-settings-toggle .settings-toggle > span {
+    transition: transform 320ms linear(0, .103, .321, .556, .757, .903, .995, 1.042, 1.058, 1.055, 1.044, 1.03, 1.017, 1.008, 1);
+  }
+  .advocate-settings-material summary svg { transition: transform 180ms ease; }
+}
+@keyframes advocate-check-pop { from { opacity: 0; transform: scale(.7); } to { opacity: 1; transform: scale(1); } }

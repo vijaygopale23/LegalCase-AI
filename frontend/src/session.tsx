@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react'
-import type { ReactNode } from 'react'
+import type { Dispatch, ReactNode, SetStateAction } from 'react'
 import { Navigate, Outlet, useLocation } from 'react-router-dom'
 import { ApiError, api, readableError } from './api'
 import type { Account, Role } from './api'
@@ -8,7 +8,7 @@ type Session = {
   account: Account | null
   loading: boolean
   error: string
-  setAccount: (account: Account) => void
+  setAccount: Dispatch<SetStateAction<Account | null>>
   signOut: () => Promise<void>
 }
 
@@ -38,9 +38,13 @@ export function SessionProvider({ children }: { children: ReactNode }) {
     }
   }, [])
 
-  function acceptAccount(user: Account) {
+  function acceptAccount(update: SetStateAction<Account | null>) {
     setError('')
-    setAccount(user)
+    setAccount(current => {
+      const next = typeof update === 'function' ? update(current) : update
+      if (!next || !current || current.id !== next.id) return next
+      return { has_image: current.has_image, profile_image_url: current.profile_image_url, ...next }
+    })
   }
 
   async function signOut() {

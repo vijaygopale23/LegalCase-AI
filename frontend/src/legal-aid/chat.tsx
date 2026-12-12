@@ -2,7 +2,8 @@ import { TextBlocks } from '../professional/studio-content'
 import { useCallback, useRef, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ArrowUp, Copy, MessageSquare, Plus, Trash2 } from 'lucide-react'
+import { ArrowUp, Check, Copy, FilePlus2, FolderOpen, LockKeyhole, MessageSquare, Pencil, Plus, Scale, Search, Trash2 } from 'lucide-react'
+import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
 import { request } from '../api'
 import { AnswerExplanation } from '../components/explainability'
 import { copyAnswer, Coverage, HistoryToggle, jumpToQuestion, SourcePanel, submitOnEnter, useLatestTurn } from '../conversation-ui'
@@ -34,17 +35,29 @@ const questions = [
   'How can I access free legal assistance?',
 ]
 const small = 'button button-outline button-small'
+const enter = { opacity: 0, y: 8 }
+const settled = { opacity: 1, y: 0 }
+
+function ReplyAvatar({ loading = false }: { loading?: boolean }) {
+  return <span className={'aid-avatar' + (loading ? ' aid-avatar-loading' : '')} aria-hidden="true"><Scale size={17} /></span>
+}
+
+function TypingDots() {
+  return <span className="aid-typing-dots" aria-hidden="true"><i /><i /><i /></span>
+}
 
 function Answer({ turn, retry, stop, busy }: { turn: Turn; retry: () => void; stop: () => void; busy: boolean }) {
   const [copy, setCopy] = useState('')
-  if (turn.status === 'pending') return <div className="aid-reply"><p>Preparing a reply…</p><button className={small} onClick={stop}>Stop</button></div>
-  if (turn.status !== 'complete') return <div className="aid-reply"><p>{turn.status === 'stopped' ? 'Reply stopped.' : 'The reply could not be prepared.'}</p>
-    <button className={small} disabled={busy} onClick={retry}>Retry response</button></div>
+  if (turn.status === 'pending') return <div className="aid-reply-row"><ReplyAvatar loading /><div className="aid-reply">
+    <p className="aid-typing"><TypingDots />Preparing a reply…</p><button className={small} onClick={stop}>Stop</button></div></div>
+  if (turn.status !== 'complete') return <div className="aid-reply-row"><ReplyAvatar /><div className="aid-reply">
+    <p>{turn.status === 'stopped' ? 'Reply stopped.' : 'The reply could not be prepared.'}</p>
+    <button className={small} disabled={busy} onClick={retry}>Retry response</button></div></div>
   const result = turn.response
-  return <article className={'aid-reply chat-answer ' + (result.priority === 'urgent' ? 'aid-urgent' : '')}>
+  return <div className="aid-reply-row"><ReplyAvatar /><article className={'aid-reply chat-answer ' + (result.priority === 'urgent' ? 'aid-urgent' : '')}>
     <p className="chat-answer-meta"><MessageSquare size={16} aria-hidden="true" />{result.mode === 'gemini-assisted' ? 'Gemini-assisted organization of verified guidance'
       : result.mode === 'local-fallback' ? 'Local guidance · Gemini unavailable' : 'Local legal guidance'}</p>
-    <div lang={result.language === 'hinglish' ? 'hi-Latn' : result.language}><TextBlocks text={result.text ?? ''} /></div>
+    <div className="aid-answer-body" lang={result.language === 'hinglish' ? 'hi-Latn' : result.language}><TextBlocks text={result.text ?? ''} /></div>
     <Coverage items={result.components} />
     <div className="chat-actions"><SourcePanel sources={result.sources ?? []} />
       <AnswerExplanation question={turn.question} sources={result.sources ?? []}
@@ -60,8 +73,8 @@ function Answer({ turn, retry, stop, busy }: { turn: Turn; retry: () => void; st
       <button className="chat-tool" type="button" onClick={async () => {
       try { await copyAnswer(result.text ?? ''); setCopy('Copied.') }
       catch { setCopy('Select and copy the response text.') }
-    }}><Copy size={16} aria-hidden="true" /> Copy response</button><small role="status">{copy}</small></div>
-  </article>
+    }}><span className={copy === 'Copied.' ? 'aid-copy-confirmed' : 'aid-copy-icon'} aria-hidden="true"><Copy size={16} /><Check size={16} /></span> Copy response</button><small role="status">{copy}</small></div>
+  </article></div>
 }
 
 function Chat({ selected, onChanged }: { selected: string; onChanged: () => void }) {
@@ -82,6 +95,7 @@ function Chat({ selected, onChanged }: { selected: string; onChanged: () => void
   const data = resource.data
   const lastTurn = data?.turns.at(-1)
   const transcript = useLatestTurn(progress?.request_id ?? (lastTurn ? lastTurn.id + lastTurn.status : undefined))
+  const reducedMotion = useReducedMotion()
   if (!data) return <ResourceState error={resource.error} retry={resource.retry} label="conversation" />
   const busy = !!progress || action.busy
   const send = async (prompt: Prompt) => {
@@ -125,19 +139,20 @@ function Chat({ selected, onChanged }: { selected: string; onChanged: () => void
       onChanged()
     })
   }
+  const animatedTail = Math.max(0, Math.min(visibleCount, data.turns.length) - 5)
   return <div className="aid-chat">
-    <header className="aid-chat-header chat-header"><div><h2>{data.title}</h2><div className="chat-actions">
-      <button className="text-link" type="button" onClick={() => setRenaming(!renaming)}>Rename</button>
-      {data.case_id ? <Link className="text-link" to={'/citizen/cases/' + data.case_id}>Open linked case</Link> :
+    <header className="aid-chat-header chat-header"><div className="aid-chat-title"><h2>{data.title}</h2><div className="chat-actions aid-header-actions">
+      <button className="text-link" type="button" onClick={() => setRenaming(!renaming)}><Pencil size={14} aria-hidden="true" />Rename</button>
+      {data.case_id ? <Link className="text-link" to={'/citizen/cases/' + data.case_id}><FolderOpen size={14} aria-hidden="true" /><span>Open linked case</span></Link> :
         <button className="text-link" type="button" disabled={!data.turns.length || busy} onClick={() =>
           void action.run(async () => {
             const next = await request<Review>(endpoint + '/case-review')
             setReview(next); setReviewSelection(next.selected_ids)
-          })}>Create case from conversation</button>}</div></div>
+          })}><FilePlus2 size={14} aria-hidden="true" /><span>Create case from conversation</span></button>}</div></div>
       <label className="aid-language">Reply language<select value={data.language} disabled={busy} onChange={e => modify({ language: e.target.value })}>
         {Object.entries(languages).map(([key, title]) => <option key={key} value={key}>{title}</option>)}</select></label></header>
     <ActionFeedback action={action} />
-    {renaming && <form className="form-stack" onSubmit={event => {
+    {renaming && <form className="form-stack aid-rename" onSubmit={event => {
       event.preventDefault(); modify({ title: String(new FormData(event.currentTarget).get('title')) })
     }}><label>Conversation name<input name="title" required maxLength={120} defaultValue={data.title} /></label>
       <button className={small} type="submit" disabled={busy}>Save name</button></form>}
@@ -178,32 +193,43 @@ function Chat({ selected, onChanged }: { selected: string; onChanged: () => void
           <button className={small} type="button" onClick={() => setReview(undefined)}>Cancel</button></div>
       </form></section>}
     <div className="aid-transcript chat-transcript" ref={transcript}>
-      {!data.turns.length && !progress && <div className="chat-landing"><h2>What do you need help with?</h2><div className="chat-suggestions">
+      {!data.turns.length && !progress && <div className="chat-landing"><span className="aid-landing-icon" aria-hidden="true"><Scale size={30} /></span><h2>What do you need help with?</h2><div className="chat-suggestions">
         {questions.slice(0, 4).map(item => <button type="button" key={item} onClick={() => jumpToQuestion('aid-prompt', setQuestion, item)}>{item}</button>)}</div></div>}
       {data.turns.length > visibleCount && <button className="chat-tool" type="button" onClick={() => setVisibleCount(count => count + 15)}>Show earlier messages</button>}
-      {data.turns.slice(-visibleCount).map(turn => <div className="chat-turn" key={turn.id}>
-        <p className="aid-question chat-question">{turn.question}</p><Answer turn={turn}
-          retry={() => void send({ request_id: turn.request_id, question: turn.question, fictional: !!turn.fictional })}
-          stop={() => stop(turn.request_id)} busy={busy} />
+      {data.turns.slice(-visibleCount).map((turn, index) => <div className="chat-turn" key={turn.id}>
+        <motion.div className="aid-message" initial={!reducedMotion && index >= animatedTail ? enter : false}
+          animate={settled} transition={{ duration: 0.25, delay: Math.max(0, index - animatedTail) * 0.03 }}>
+          <p className="aid-question chat-question">{turn.question}</p><Answer turn={turn}
+            retry={() => void send({ request_id: turn.request_id, question: turn.question, fictional: !!turn.fictional })}
+            stop={() => stop(turn.request_id)} busy={busy} />
+        </motion.div>
       </div>)}
       {progress && !data.turns.some(turn => turn.request_id === progress.request_id) && <div className="chat-turn">
-        <p className="aid-question chat-question">{progress.question}</p><p role="status">Checking your question and relevant sources…</p>
+        <motion.div className="aid-message" initial={reducedMotion ? false : enter} animate={settled} transition={{ duration: 0.25 }}>
+          <p className="aid-question chat-question">{progress.question}</p><div className="aid-reply-row"><ReplyAvatar loading />
+            <p className="aid-typing" role="status"><TypingDots />Checking your question and relevant sources…</p></div>
+        </motion.div>
       </div>}
       {failed && <div role="alert"><p>Could not complete the request.</p><button className={small} onClick={() => void send(failed)}>Retry response</button></div>}
     </div>
-    {data.turns.at(-1)?.status === 'complete' && !progress && <div className="chat-actions">
-      {['Make it shorter', 'Explain this in simple Marathi'].map(text => <button key={text} className="chat-tool" type="button"
-        onClick={() => jumpToQuestion('aid-prompt', setQuestion, text)}>{text}</button>)}
-    </div>}
-    <form className="aid-composer chat-composer" onSubmit={submit}>
-      <label className="sr-only" htmlFor="aid-prompt">Ask a question</label>
-      <textarea id="aid-prompt" rows={3} maxLength={3500} placeholder="Ask about your rights, evidence, or where to turn" value={question}
-        onKeyDown={submitOnEnter} onChange={event => setQuestion(event.target.value)} />
-      <div className="chat-composer-footer"><span className="chat-privacy">Private conversation</span><button className="button button-primary" type="submit" disabled={busy || !question.trim()}><ArrowUp size={16} aria-hidden="true" /> Send</button>
-        {progress && <button className={small} type="button" onClick={() => stop(progress.request_id)}>Stop generating</button>}</div>
-      <label className="check-row"><input type="checkbox" checked={fictional} onChange={e => setFictional(e.target.checked)} disabled={busy} />
-        Confirm this message is fictional. Gemini is available only for approved demo questions.</label>
-    </form>
+    <div className="aid-compose-dock">
+      {data.turns.at(-1)?.status === 'complete' && !progress && <div className="chat-actions aid-followups">
+        {['Make it shorter', 'Explain this in simple Marathi'].map(text => <button key={text} className="chat-tool" type="button"
+          onClick={() => jumpToQuestion('aid-prompt', setQuestion, text)}>{text}</button>)}
+      </div>}
+      <form className="aid-composer chat-composer" onSubmit={submit}>
+        <label className="sr-only" htmlFor="aid-prompt">Ask a question</label>
+        <textarea id="aid-prompt" rows={3} maxLength={3500} placeholder="Ask about your rights, evidence, or where to turn" value={question}
+          onKeyDown={submitOnEnter} onChange={event => setQuestion(event.target.value)} />
+        <div className="chat-composer-footer">
+          <span className="chat-privacy"><LockKeyhole size={14} aria-hidden="true" />Private conversation</span>
+          <button className="button button-primary aid-send" type="submit" disabled={busy || !question.trim()}><ArrowUp size={16} aria-hidden="true" /> <span>Send</span></button>
+          {progress && <button className={small} type="button" onClick={() => stop(progress.request_id)}>Stop generating</button>}
+          <label className="check-row"><input type="checkbox" checked={fictional} onChange={e => setFictional(e.target.checked)} disabled={busy} />
+            Confirm this message is fictional. Gemini is available only for approved demo questions.</label>
+        </div>
+      </form>
+    </div>
   </div>
 }
 
@@ -216,6 +242,7 @@ export function LegalAidChat() {
   const load = useCallback((signal: AbortSignal) => request<Conversation[]>(root + '?q=' + encodeURIComponent(query), 'GET', undefined, signal), [query])
   const list = useResource(load)
   const action = useAction()
+  const reducedMotion = useReducedMotion()
   const active = selected || list.data?.[0]?.id
   function create(question = '') {
     void action.run(async () => {
@@ -229,26 +256,33 @@ export function LegalAidChat() {
       setSelected(row.id)
     })
   }
-  return <><PageHeading title="Legal Aid" description="Ask a question about Indian legal procedures or how to prepare." />
-    <div className="aid-layout chat-shell"><HistoryToggle open={historyOpen} controls="aid-history" onClick={() => setHistoryOpen(value => !value)} />
+  return <div className="aid-page"><PageHeading title="Legal Aid" description="Ask a question about Indian legal procedures or how to prepare." />
+    <div className="aid-layout chat-shell">
+    <div className="aid-mobile-header"><HistoryToggle open={historyOpen} controls="aid-history" onClick={() => setHistoryOpen(value => !value)} /></div>
+    <div className={'aid-drawer-scrim' + (historyOpen ? ' is-open' : '')} aria-hidden="true" />
     <aside id="aid-history" className={'aid-history chat-sidebar' + (historyOpen ? ' chat-sidebar-open' : '')} aria-label="Conversation history">
-      <button className="chat-tool" type="button" onClick={() => create()} disabled={action.busy}><Plus size={17} aria-hidden="true" /> New Chat</button>
-      <label>Search conversations<input type="search" value={query} onChange={event => setQuery(event.target.value)} /></label>
+      <button className="chat-tool aid-new-chat" type="button" onClick={() => create()} disabled={action.busy}><Plus size={17} aria-hidden="true" /> New Chat</button>
+      <label>Search conversations<span className="aid-search"><Search size={16} aria-hidden="true" /><input type="search" value={query} onChange={event => setQuery(event.target.value)} /></span></label>
       {!list.data ? <ResourceState error={list.error} retry={list.retry} label="history" /> :
-        list.data.length ? <ul>{list.data.map(item => <li key={item.id}>
+        list.data.length ? <LayoutGroup id="legal-aid-history"><ul>{list.data.map((item, index) => <motion.li key={item.id}
+          initial={!reducedMotion && index < 10 ? enter : false} animate={settled} transition={{ duration: 0.25, delay: Math.min(index, 9) * 0.03 }}>
+          {active === item.id && <motion.span className="aid-active-thread" aria-hidden="true"
+            layoutId={reducedMotion ? undefined : 'active-thread'} transition={{ type: 'spring', stiffness: 400, damping: 32 }} />}
           <button className="chat-history-entry" type="button" aria-current={active === item.id ? 'true' : undefined} onClick={() => { setSelected(item.id); setHistoryOpen(false) }}>{item.title}</button>
-          <button className="chat-tool" type="button" onClick={() => setRemoving(item)} aria-label={'Delete ' + item.title}><Trash2 size={15} aria-hidden="true" /></button>
-        </li>)}</ul> : <p className="muted">{query ? 'No matching conversations.' : 'No saved conversations.'}</p>}
+          <button className="chat-tool aid-delete" type="button" onClick={() => setRemoving(item)} aria-label={'Delete ' + item.title}><Trash2 size={15} aria-hidden="true" /></button>
+        </motion.li>)}</ul></LayoutGroup> : <p className="muted">{query ? 'No matching conversations.' : 'No saved conversations.'}</p>}
     </aside>
     <section className="aid-main chat-stage" aria-label="Legal Aid conversation"><ActionFeedback action={action} />
-      {active ? <Chat key={active} selected={active} onChanged={list.retry} /> : <div className="chat-landing">
+      {active ? <Chat key={active} selected={active} onChanged={list.retry} /> : <div className="aid-chat">
+        <div className="aid-transcript chat-transcript"><div className="chat-landing"><span className="aid-landing-icon" aria-hidden="true"><Scale size={30} /></span>
         <h2>Start a private conversation</h2><p>Ask what a legal term means, how to prepare a complaint, or what records to keep.</p>
         <div className="chat-suggestions">{questions.slice(0, 4).map(text => <button key={text} type="button" onClick={() => jumpToQuestion('aid-landing-prompt', setLandingQuestion, text)}>{text}</button>)}</div>
-        <form className="chat-composer" onSubmit={event => { event.preventDefault(); if (!action.busy && landingQuestion.trim()) create(landingQuestion) }}>
+        </div></div>
+        <div className="aid-compose-dock"><form className="aid-composer chat-composer" onSubmit={event => { event.preventDefault(); if (!action.busy && landingQuestion.trim()) create(landingQuestion) }}>
           <label className="sr-only" htmlFor="aid-landing-prompt">Ask a question</label>
           <textarea id="aid-landing-prompt" rows={2} maxLength={3500} placeholder="Ask a question" value={landingQuestion} onKeyDown={submitOnEnter} onChange={event => setLandingQuestion(event.target.value)} />
-          <div className="chat-composer-footer"><span className="chat-privacy" role="status">{action.busy ? 'Checking relevant sources…' : 'Private conversation'}</span><button className="button button-primary" disabled={action.busy || !landingQuestion.trim()}><ArrowUp size={16} aria-hidden="true" /> Send</button></div>
-        </form>
+          <div className="chat-composer-footer"><span className="chat-privacy" role="status"><LockKeyhole size={14} aria-hidden="true" />{action.busy ? 'Checking relevant sources…' : 'Private conversation'}</span><button className="button button-primary aid-send" disabled={action.busy || !landingQuestion.trim()}><ArrowUp size={16} aria-hidden="true" /> <span>Send</span></button></div>
+        </form></div>
       </div>}
     </section></div>
     <ActionDialog open={!!removing} title="Delete this conversation?" confirmLabel="Delete conversation" danger busy={action.busy}
@@ -261,5 +295,5 @@ export function LegalAidChat() {
           setRemoving(undefined)
         })
       }}>The chat will be removed. A case created from it stays in My Cases.</ActionDialog>
-  </>
+  </div>
 }
