@@ -1,0 +1,203 @@
+.messages-page { @apply flex min-h-0 min-w-0 flex-col text-slate-800; }
+.portal-layout .messages-page .page-heading { @apply mb-4 shrink-0; }
+.portal-layout .messages-page .page-heading h1 { @apply text-2xl font-semibold leading-tight tracking-tight text-slate-900 lg:text-3xl; }
+.messages-page .collab-layout {
+  @apply grid min-h-0 min-w-0 flex-1 grid-cols-1 overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm lg:grid-cols-[340px_minmax(0,1fr)];
+}
+.messages-page .collab-conversation-list { @apply flex min-h-0 min-w-0 flex-col border-0 p-0 lg:border-r lg:border-slate-200; }
+.messages-filters { @apply grid shrink-0 gap-2 border-b border-slate-100 px-4 pb-2 pt-4; }
+.messages-page .messages-filters label:first-child { @apply text-xs font-medium text-slate-600; }
+.messages-search { @apply relative block; }
+.messages-search svg { @apply pointer-events-none absolute left-3 top-3 text-slate-500; }
+.messages-page .messages-search input[type=search] {
+  @apply m-0 h-10 min-h-10 w-full rounded-xl border-slate-200 bg-slate-50 py-0 pl-9 pr-3 text-sm text-slate-900;
+}
+.messages-page .messages-filters .check-row { @apply relative min-h-8 w-fit cursor-pointer gap-2 text-sm font-medium text-slate-700; }
+.messages-switch { @apply relative inline-flex h-5 w-9 shrink-0 items-center rounded-full bg-slate-500 p-0.5; }
+.messages-switch > span { @apply block h-4 w-4 rounded-full bg-white shadow-sm; }
+.messages-page .messages-filters input:checked + .messages-switch { @apply bg-blue-600; }
+.messages-page .messages-filters input:focus-visible + .messages-switch { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+.messages-lanes { @apply min-h-0 flex-1 overflow-auto overscroll-contain p-2; }
+.messages-lanes > .muted { @apply p-3 text-sm text-slate-600; }
+.messages-lane-row { @apply relative isolate border-b border-slate-100 py-1; }
+.messages-active-row { @apply pointer-events-none absolute inset-x-0 inset-y-1 rounded-xl border-l-4 border-blue-600 bg-blue-50; }
+.messages-page .collab-lane {
+  @apply relative my-0 grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-xl bg-transparent p-3;
+}
+.messages-page .collab-lane:hover { @apply bg-slate-50; }
+.messages-page .collab-lane[aria-current] { background: transparent; }
+.messages-page .collab-lane strong { @apply text-[15px] font-semibold text-slate-900; }
+.messages-page .collab-lane[data-unread=true] strong { @apply font-bold; }
+.messages-lane-label, .messages-lane-meta { @apply min-w-0; }
+.messages-page .messages-lane-label small { @apply text-sm text-slate-600; }
+.messages-page .messages-lane-label small:last-child, .messages-page .messages-lane-meta small { @apply text-xs text-slate-600; }
+.messages-lane-meta { @apply grid justify-items-end gap-1 self-start; }
+.messages-page .collab-unread { @apply inline-flex items-center gap-1 rounded-full bg-blue-50 px-1.5 py-0.5 text-xs text-blue-800; }
+.messages-page .collab-unread i { @apply h-1.5 w-1.5 shrink-0 rounded-full bg-blue-600; }
+.messages-page .messages-avatar { @apply h-11 w-11 bg-blue-100 text-sm font-semibold text-blue-700; }
+.messages-page .collab-lane[aria-current] .messages-avatar {
+  background-image: linear-gradient(#dbeafe, #dbeafe), linear-gradient(145deg, #60a5fa, #1d4ed8);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  border: 2px solid transparent;
+}
+
+.messages-page .collab-thread {
+  @apply grid min-h-0 min-w-0 grid-rows-[auto_minmax(0,1fr)_auto];
+}
+.messages-page .collab-thread.detail-panel { @apply flex items-center justify-center p-4; }
+.messages-page .collab-thread-header {
+  @apply sticky top-0 z-20 flex h-16 min-w-0 shrink-0 gap-2 border-b border-slate-200 bg-white px-3 sm:gap-3 sm:px-5;
+}
+.messages-page .collab-thread-header .messages-avatar { @apply h-10 w-10 ring-1 ring-blue-300 ring-offset-1; }
+.messages-thread-title { @apply min-w-0; }
+.messages-page .messages-thread-title h2 { @apply truncate text-base font-semibold text-slate-900; }
+.messages-page .messages-thread-title p { @apply truncate text-sm text-slate-600; }
+.messages-options { @apply relative shrink-0; }
+.messages-options summary {
+  @apply flex h-9 cursor-pointer list-none items-center gap-1.5 rounded-lg px-2 text-sm font-medium text-slate-700 hover:bg-slate-100 sm:px-3;
+}
+.messages-options summary::-webkit-details-marker { display: none; }
+.messages-options[open] summary svg { transform: rotate(180deg); }
+.messages-menu {
+  @apply absolute right-0 top-full mt-2 grid min-w-40 gap-1 rounded-xl border border-slate-200 bg-white p-3 text-sm shadow-lg;
+  transform-origin: top right;
+}
+.messages-menu::before { @apply absolute -top-1 right-4 h-2 w-2 rotate-45 border-l border-t border-slate-200 bg-white content-['']; }
+.messages-page .messages-menu .text-link { @apply w-full rounded-lg px-2 py-1.5 text-left hover:bg-blue-50 hover:no-underline; }
+
+.messages-stream-frame { @apply relative min-h-0 min-w-0; }
+.messages-page .collab-stream {
+  @apply h-full overflow-y-auto overflow-x-hidden overscroll-contain bg-slate-50 px-4 py-6 sm:px-6;
+  display: block;
+  max-height: none;
+  background-image: radial-gradient(circle, rgb(15 23 42 / .045) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+.messages-stream-content { @apply mx-auto flex min-h-full w-full max-w-3xl flex-col gap-3; }
+.messages-stream-content > .text-link { @apply self-center; }
+.messages-day { @apply relative flex min-w-0 flex-col gap-1; }
+.messages-page .collab-date {
+  @apply sticky top-2 z-10 mb-3 flex w-full items-center justify-center bg-transparent p-0 text-xs font-medium text-slate-600;
+}
+.messages-page .collab-date::before { @apply absolute inset-x-0 top-1/2 border-t border-slate-200 content-['']; }
+.messages-page .collab-date span { @apply relative rounded-full border border-slate-200 bg-white/95 px-3 py-1 backdrop-blur-sm; }
+.messages-page .collab-bubble {
+  @apply relative max-w-[85%] self-start rounded-2xl rounded-bl-md border border-slate-200 bg-white px-4 py-2.5 text-[15px] leading-relaxed text-slate-900 lg:max-w-[75%];
+}
+.messages-page .collab-bubble[data-own=true] { @apply self-end rounded-2xl rounded-br-md border-blue-600 bg-blue-600 text-white; }
+.messages-page .collab-bubble + .collab-bubble[data-first=true] { @apply mt-3; }
+.messages-page .collab-bubble[data-first=true]::before {
+  @apply absolute -left-1 bottom-1 h-2 w-2 rotate-45 border-b border-l border-slate-200 bg-white content-[''];
+}
+.messages-page .collab-bubble[data-first=true][data-own=true]::before { @apply -right-1 left-auto border-0 bg-blue-600; }
+.messages-page .collab-bubble p { line-height: inherit; }
+.messages-page .collab-bubble > p { display: inline; }
+.messages-page .collab-bubble time { @apply float-right ml-2 mt-1 inline-block whitespace-nowrap text-[11px] text-slate-600 sm:text-xs; }
+.messages-page .collab-bubble::after { content: ''; display: block; clear: both; }
+.messages-page .collab-bubble[data-own=true] time { @apply text-white; }
+.messages-page .messages-file-card { @apply my-1 rounded-xl border-slate-200 bg-slate-50 p-3 text-sm text-slate-800; }
+.messages-file-icon { @apply grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-blue-100 text-blue-700; }
+.messages-page .messages-file-card small { @apply text-xs; }
+.messages-page :is(.collab-request, .messages-stream-content > .collab-file) { @apply rounded-xl border-slate-200 bg-white p-4 text-sm; }
+.messages-page .collab-request h3 { @apply text-base font-semibold text-slate-900; }
+.messages-empty { @apply m-auto grid justify-items-center gap-3 py-6 text-center; }
+.messages-empty > span { @apply grid h-16 w-16 place-items-center rounded-2xl bg-blue-50 text-blue-700; }
+.messages-empty p { @apply text-sm text-slate-600; }
+.messages-scroll-latest {
+  @apply absolute bottom-3 right-4 z-10 grid h-10 w-10 place-items-center rounded-full border border-slate-200 bg-white text-blue-700 shadow-sm hover:bg-blue-50 sm:right-6;
+}
+.messages-page .messages-loading::before { @apply mb-2 block h-2 w-28 rounded-full bg-blue-100 content-['']; }
+
+.messages-page .collab-composer {
+  @apply sticky bottom-0 z-10 grid min-h-0 min-w-0 gap-2 overflow-y-auto border-0 bg-gradient-to-b from-white/0 to-white px-4 pb-4 pt-2 sm:px-6;
+  max-height: 55dvh;
+}
+.messages-page .collab-composer > * { @apply mx-auto w-full max-w-3xl; }
+.messages-page .collab-composer > .text-link { @apply mx-0 w-fit justify-self-center; }
+.messages-page .messages-compose-card {
+  @apply min-w-0 gap-1 rounded-2xl border border-slate-300 bg-white shadow-sm;
+}
+.messages-page .messages-compose-card:focus-within { @apply relative isolate border-blue-500 ring-4 ring-blue-100; }
+.messages-page .messages-compose-card > label { @apply min-w-0; }
+.messages-page .messages-compose-card > label textarea {
+  @apply m-0 block min-h-12 w-full resize-none rounded-2xl border-0 bg-transparent p-3 text-[15px] leading-relaxed shadow-none;
+  field-sizing: content;
+  max-height: min(160px, 30dvh);
+}
+.messages-page .messages-compose-card > :is(.collab-file, .collab-inline, progress) {
+  @apply mx-3;
+  max-width: calc(100% - 1.5rem);
+  overflow-wrap: anywhere;
+}
+.messages-page .messages-compose-actions { @apply flex items-center justify-between px-3 pb-3; }
+.messages-page .messages-compose-actions .messages-attach {
+  @apply min-h-9 rounded-lg border-transparent bg-transparent px-2.5 text-sm font-medium text-slate-700 hover:bg-slate-100;
+}
+.portal-layout .messages-page .messages-compose-actions .messages-send {
+  @apply relative h-10 min-h-10 overflow-hidden rounded-xl border-blue-600 bg-blue-600 px-4 text-sm font-medium text-white;
+}
+.portal-layout .messages-page .messages-compose-actions .messages-send:hover:not(:disabled) { @apply border-blue-700 bg-blue-700; }
+.portal-layout .messages-page .messages-compose-actions .messages-send:disabled { @apply border-blue-200 bg-blue-200 text-slate-700 opacity-100 shadow-none; }
+
+.messages-page :is(button, a, input, textarea, select, summary, .collab-stream):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+.messages-page .messages-compose-card textarea:focus-visible, .messages-page .collab-stream:focus-visible { outline-offset: -3px; }
+.messages-page :is(.messages-lanes, .collab-stream, .collab-composer) { scrollbar-width: thin; scrollbar-color: #cbd5e1 transparent; }
+.messages-page :is(.messages-lanes, .collab-stream, .collab-composer)::-webkit-scrollbar { width: 7px; }
+.messages-page :is(.messages-lanes, .collab-stream, .collab-composer)::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+
+@media (min-width: 1024px) {
+  .portal-layout .portal-content:has(> .messages-page) {
+    display: flex;
+    flex-direction: column;
+    height: calc(100dvh - var(--topbar-h, max(4rem, 66px)));
+    padding-block: 0;
+  }
+  .messages-page { @apply flex-1 py-4; }
+}
+@media (max-width: 1023px) {
+  .messages-page .collab-layout { flex: none; height: max(27rem, calc(100dvh - 11rem)); }
+  .messages-page .collab-layout[data-active=true] .collab-conversation-list,
+  .messages-page .collab-layout[data-active=false] .collab-thread { display: none; }
+  .messages-page .collab-thread .collab-mobile-back { @apply inline-flex min-h-10 min-w-9 shrink-0 px-0 text-blue-700; }
+}
+@media (max-width: 420px) {
+  .messages-page .collab-lane { @apply gap-2 px-2; }
+  .messages-page .collab-avatar { @apply h-10 w-10; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .messages-page .collab-bubble { animation: none; }
+  .messages-page .messages-options summary svg, .messages-page .messages-avatar { transition: transform 180ms ease; }
+  .messages-options[open] .messages-menu { animation: messages-menu-in 180ms ease-out both; }
+  .messages-page .collab-unread i { animation: messages-dot 650ms ease-out both; }
+  .messages-empty > span { animation: messages-float 6s ease-in-out 1 paused; }
+  .messages-empty > .messages-empty-motion { animation-play-state: running; }
+  .messages-page :is(.messages-list-status .loading-state, .messages-loading)::before { animation: messages-load 1.25s ease-in-out 2; }
+  .messages-page .messages-compose-card:focus-within::before {
+    @apply pointer-events-none absolute inset-0 rounded-2xl ring-2 ring-blue-200 content-[''];
+    animation: messages-focus 350ms ease-out both;
+  }
+  .messages-page .messages-send::after {
+    @apply pointer-events-none absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/25 to-transparent content-[''];
+    opacity: 0;
+  }
+  .messages-page .messages-send:hover:not(:disabled)::after { animation: messages-shine 620ms ease-out; }
+  .messages-page .messages-attach:hover svg { animation: messages-clip 300ms ease-out; }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .messages-page .collab-lane:hover {
+    background-image: radial-gradient(circle at var(--spot-x, 50%) var(--spot-y, 50%), rgb(37 99 235 / .09), transparent 9rem);
+  }
+  .messages-page .collab-lane:hover .messages-avatar { transform: scale(1.05); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .messages-page .button:active:not(:disabled) { transform: none; }
+}
+@keyframes messages-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.97); } to { opacity: 1; transform: none; } }
+@keyframes messages-dot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: .65; } }
+@keyframes messages-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
+@keyframes messages-load { 0%, 100% { opacity: .55; transform: scaleX(.9); } 50% { opacity: 1; transform: scaleX(1); } }
+@keyframes messages-focus { from { opacity: 0; transform: scale(.99); } to { opacity: .75; transform: scale(1); } }
+@keyframes messages-shine { from { opacity: 1; transform: translateX(-115%) skewX(-12deg); } to { opacity: 0; transform: translateX(350%) skewX(-12deg); } }
+@keyframes messages-clip { from { transform: rotate(-12deg); } to { transform: rotate(0); } }

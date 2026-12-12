@@ -9,7 +9,11 @@ export interface Account {
   role: Role
   verification_status: Verification | null
   verification_reason?: string | null
+  has_image?: boolean
+  profile_image_url?: string
 }
+
+export const profilePhotoUrl = (revision: string) => '/api/account/photo?v=' + encodeURIComponent(revision)
 
 export interface Credentials {
   email: string

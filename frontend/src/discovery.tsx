@@ -3,6 +3,7 @@ import { useCallback, useState } from 'react'
 import type { FormEvent } from 'react'
 import { Link } from 'react-router-dom'
 import { readableError, request } from './api'
+import { Avatar } from './components/Avatar'
 import { phase2 } from './phase2/api'
 import { useResource } from './resources'
 import { ResourceState } from './ui'
@@ -14,8 +15,6 @@ type Profile = { id: string; name: string; verification: string; location: strin
 type Directory = { mode: 'academic' | 'private'; profiles: Profile[]; case_area?: string; has_relevant?: boolean;
   filters: { areas?: Record<string, string>; locations?: string[]; languages?: string[] } }
 const filterDefaults = { q: '', area: '', location: '', language: '', availability: 'available' }
-
-function initials(name: string) { return name.split(' ').slice(0, 2).map(piece => piece[0]).join('') }
 
 export function AdvocateDiscovery({ caseId, onSent }: { caseId: string; onSent: () => void }) {
   const [options, setOptions] = useState(filterDefaults)
@@ -33,7 +32,7 @@ export function AdvocateDiscovery({ caseId, onSent }: { caseId: string; onSent: 
     const { profile } = view
     return <section className="panel detail-panel collab-profile">
       <button type="button" className="text-link collab-inline" onClick={() => setView(undefined)}><ArrowLeft size={17} /> Back to results</button>
-      <div className="collab-profile-heading"><span className="collab-avatar">{initials(profile.name)}</span><div><h2>{profile.name}</h2><p>{profile.verification}</p></div></div>
+      <div className="collab-profile-heading"><Avatar name={profile.name} className="collab-avatar" decorative={false} /><div><h2>{profile.name}</h2><p>{profile.verification}</p></div></div>
       {view.connect ? <Connect profile={profile} caseId={caseId} area={data.case_area} complete={() => { setView(undefined); setNotice('Request sent to ' + profile.name + '.'); directory.retry(); onSent() }} /> : <>
         <p>{profile.introduction}</p>
         <dl className="collab-details"><div><dt>Practice</dt><dd>{profile.practice_areas.map(area => areas[area]).join(', ')}</dd></div>
@@ -64,7 +63,7 @@ export function AdvocateDiscovery({ caseId, onSent }: { caseId: string; onSent: 
     {!data.has_relevant && caseId && <p className="collab-notice">No available profile in these results matches the selected case or practice area. Try other filters or <Link className="text-link" to="/citizen/legal-aid">open Legal Aid</Link>.</p>}
     {!data.profiles.length && <p className="muted">No fictional profiles match these filters.</p>}
     <div className="collab-card-grid">{data.profiles.map(profile => <article className="collab-card" key={profile.id}>
-      <div className="collab-profile-heading"><span className="collab-avatar" aria-hidden="true">{initials(profile.name)}</span><div><h3>{profile.name}</h3><small>{profile.available ? 'Accepting requests' : 'Unavailable'} · Fictional profile</small></div></div>
+      <div className="collab-profile-heading"><Avatar name={profile.name} className="collab-avatar" /><div><h3>{profile.name}</h3><small>{profile.available ? 'Accepting requests' : 'Unavailable'} · Fictional profile</small></div></div>
       <p>{profile.practice_areas.map(area => areas[area]).join(' · ')}</p><p className="collab-inline"><MapPin size={16} /> {profile.location} · {profile.languages.join(', ')}</p>
       {!!profile.reasons.length && <ul className="collab-reasons">{profile.reasons.slice(0, 3).map(reason => <li key={reason}>{reason}</li>)}</ul>}
       <div className="phase-actions"><button type="button" className="button button-outline button-small" onClick={() => setView({ profile, connect: false })}>View profile</button>

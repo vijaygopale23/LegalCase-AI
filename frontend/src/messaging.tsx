@@ -1,8 +1,11 @@
-import { ArrowLeft, FileText, MessageSquare, Paperclip, Send } from 'lucide-react'
-import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { ArrowLeft, ChevronDown, FileText, Paperclip, Search, Send } from 'lucide-react'
+import { LayoutGroup, motion, useReducedMotion } from 'motion/react'
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
 import { ApiError, readableError } from './api'
 import type { PortalRole } from './api'
+import { Avatar } from './components/Avatar'
+import { ConversationRow, EmptyConversation, ScrollToLatest, UnreadTrack } from './components/messaging-ui/presentation'
 import { messaging, lanePath, uploadAttachment } from './messaging-api'
 import type { Attachment, ChatMessage, Checklist, History, Lane } from './messaging-api'
 import { acceptedDocuments, validDocument } from './preparation/api'
@@ -13,10 +16,10 @@ import { ActionDialog, PageHeading, ResourceState, formatDate } from './ui'
 import { work } from './workbench/api'
 import type { EvidenceRequest, Observation, SharedContent } from './workbench/api'
 import './collaboration.css'
+import './messages.css'
 
 type Draft = { text: string; file?: File; document: string; id: string }
 const newDraft = (): Draft => ({ text: '', document: '', id: crypto.randomUUID() })
-const avatar = (name: string) => name.split(' ').slice(0, 2).map(item => item[0]).join('')
 const label = (state: string) => ({ submitted: 'Submitted for review', accepted: 'Accepted', open: 'Open' }[state] ?? state.replaceAll('_', ' '))
 const notify = () => window.dispatchEvent(new Event('legalcase:connections-updated'))
 const inaccessible = (error: unknown) => error instanceof ApiError && [401, 403, 404].includes(error.status)
@@ -66,24 +69,35 @@ export function MessagesPage({ role }: { role: PortalRole }) {
   usePolling(poll, 6500)
   const selected = lanes?.find(item => item.id === wanted || (!wanted && caseId && item.case_id === caseId))
   const matching = lanes?.filter(item => (!unread || item.unread > 0) && `${item.name} ${item.case_title} ${item.preview}`.toLowerCase().includes(search.toLowerCase().trim()))
-  return <><PageHeading title="Messages" />
+  return <div className="messages-page"><PageHeading title="Messages" />
     <section className="collab-layout" data-active={!!selected}>
       <nav className="collab-conversation-list" aria-label="Case conversations">
-        <label>Search conversations<input type="search" value={search} onChange={event => setSearch(event.target.value)} /></label>
-        <label className="check-row"><input type="checkbox" checked={unread} onChange={event => setUnread(event.target.checked)} />Unread only</label>
-        {!lanes ? <ResourceState label="conversations" error={error} retry={() => setAttempt(value => value + 1)} /> :
-          !matching?.length && <p className="muted">{lanes.length ? 'No conversations match.' : 'Accepted connections with messaging or evidence requests appear here.'}</p>}
-        {matching?.map(item => <Link className="collab-lane" key={item.id} aria-current={selected?.id === item.id ? 'page' : undefined}
-          to={'/' + role + '/messages?' + new URLSearchParams({ case: item.case_id, thread: item.id })}>
-          <span className="collab-avatar" aria-hidden="true">{avatar(item.name)}</span><span><strong>{item.name}</strong><small>{item.case_title}</small>
-            <small>{item.preview || 'Connection accepted'} · {formatDate(item.activity_at)}</small></span>
-          {item.unread > 0 && <b className="collab-unread">{item.unread} unread</b>}</Link>)}
+        <div className="messages-filters">
+          <label>Search conversations<span className="messages-search"><Search size={16} aria-hidden="true" /><input type="search" value={search} onChange={event => setSearch(event.target.value)} /></span></label>
+          <label className="check-row"><input className="peer sr-only" type="checkbox" checked={unread} onChange={event => setUnread(event.target.checked)} /><UnreadTrack checked={unread} />Unread only</label>
+        </div>
+        <div className="messages-lanes">
+          {!lanes ? <div className="messages-list-status"><ResourceState label="conversations" error={error} retry={() => setAttempt(value => value + 1)} /></div> :
+            !matching?.length && <p className="muted">{lanes.length ? 'No conversations match.' : 'Accepted connections with messaging or evidence requests appear here.'}</p>}
+          <LayoutGroup id="messages-history">
+            {matching?.map((item, index) => <ConversationRow key={item.id} index={index} active={selected?.id === item.id}>
+              <Link className="collab-lane" aria-current={selected?.id === item.id ? 'page' : undefined} data-unread={item.unread > 0}
+                to={'/' + role + '/messages?' + new URLSearchParams({ case: item.case_id, thread: item.id })}>
+                <Avatar name={item.name} size={44} className="collab-avatar messages-avatar" />
+                <span className="messages-lane-label"><strong>{item.name}</strong><small>{item.case_title}</small>
+                  <small>{item.preview || 'Connection accepted'}<span className="sr-only"> · </span></small></span>
+                <span className="messages-lane-meta"><small>{formatDate(item.activity_at)}</small>
+                  {item.unread > 0 && <b className="collab-unread"><i aria-hidden="true" />{item.unread} unread</b>}</span>
+              </Link>
+            </ConversationRow>)}
+          </LayoutGroup>
+        </div>
       </nav>
       {selected ? <Conversation key={`${selected.id}:${selected.messages}:${selected.evidence_requests}:${selected.scope_version}`} lane={selected} role={role} draft={drafts[selected.id]} setDraft={value => setDrafts(current => ({ ...current, [selected.id]: value }))}
         back={() => setParams({})} changed={() => { setAttempt(value => value + 1); notify() }} /> : <div className="collab-thread detail-panel">
-        <p className="collab-inline"><MessageSquare size={19} />{wanted && lanes ? 'This conversation is unavailable under the current sharing permissions.' : 'Choose a conversation to see messages and requests.'}</p>
+        <EmptyConversation>{wanted && lanes ? 'This conversation is unavailable under the current sharing permissions.' : 'Choose a conversation to see messages and requests.'}</EmptyConversation>
       </div>}
-    </section></>
+    </section></div>
 }
 
 function Conversation({ lane, role, draft: stored, setDraft, back, changed }: {
@@ -110,6 +124,7 @@ function Conversation({ lane, role, draft: stored, setDraft, back, changed }: {
   const [attempt, setAttempt] = useState(0)
   const { id, case_id: caseId, messages, evidence_requests: evidence } = lane
   const stream = useRef<HTMLDivElement>(null)
+  const reducedMotion = useReducedMotion()
   const read = useRef('')
   const pending = useRef(false)
   const documents = useResource(useCallback((signal: AbortSignal) => phase2.documents(caseId, signal), [caseId]))
@@ -160,31 +175,48 @@ function Conversation({ lane, role, draft: stored, setDraft, back, changed }: {
     })
   }
   const items = [...new Map([...older, ...(history?.messages ?? [])].map(item => [item.id, item])).values()]
+  const days: { day: string; items: ChatMessage[]; start: number }[] = []
+  items.forEach((item, index) => {
+    const day = formatDate(item.created_at)
+    const previous = days.at(-1)
+    if (previous?.day === day) previous.items.push(item)
+    else days.push({ day, items: [item], start: index })
+  })
   const files = items.flatMap(item => item.attachment && !item.attachment.case_record ? [item.attachment] : [])
   const caseLink = `/${role}/cases/${caseId}`
   return <div className="collab-thread">
-    <header className="collab-thread-header"><button type="button" className="button button-text collab-mobile-back" aria-label="Back to conversations" onClick={back}><ArrowLeft size={19} /></button>
-      <span className="collab-avatar" aria-hidden="true">{avatar(lane.name)}</span><div><h2>{lane.name}</h2><p>{lane.case_title}</p></div>
-      <details><summary>Options</summary><Link className="text-link" to={caseLink}>View case</Link><br /><button type="button" className="text-link" onClick={() => setConfirm({})}>End connection</button></details>
+    <header className="collab-thread-header"><button type="button" className="button button-text collab-mobile-back" aria-label="Back to conversations" onClick={back}><ArrowLeft size={19} aria-hidden="true" /></button>
+      <Avatar name={lane.name} size={40} className="collab-avatar messages-avatar" /><div className="messages-thread-title"><h2>{lane.name}</h2><p>{lane.case_title}</p></div>
+      <details className="messages-options"><summary>Options<ChevronDown size={15} aria-hidden="true" /></summary><div className="messages-menu">
+        <Link className="text-link" to={caseLink}>View case</Link><button type="button" className="text-link" onClick={() => setConfirm({})}>End connection</button>
+      </div></details>
     </header>
-    <div className="collab-stream" ref={stream} role="region" aria-label="Conversation history" tabIndex={0}>
+    <div className="messages-stream-frame"><div className="collab-stream" ref={stream} role="region" aria-label="Conversation history" tabIndex={0}>
+      <div className="messages-stream-content">
       {role === 'advocate' && <SharedCaseInformation caseId={caseId} inviteId={id} key={lane.scope_version} />}
       {denied && <p role="status">Messaging is unavailable under the current permissions.</p>}
-      {!denied && messages && !history && <p role="status">Loading conversation…</p>}
+      {!denied && messages && !history && <p className="messages-loading" role="status">Loading conversation…</p>}
       {!denied && !reachedStart && history?.has_older && <button type="button" className="text-link" onClick={() => void action(async () => {
         const first = items[0]; if (!first) return
         const page = await messaging.recent(lane, undefined, first.id)
         setOlder(current => [...page.messages, ...current])
         if (!page.has_older) { setReachedStart(true); setNotice('Beginning of conversation.') }
       })}>Load earlier messages</button>}
-      {items.map((item, index) => {
-        const own = item.sender_id === account?.id
-        const day = formatDate(item.created_at)
-        return <Fragment key={item.id}>{(!index || day !== formatDate(items[index - 1].created_at)) && <div className="collab-date">{day}</div>}
-          <article className="collab-bubble" data-own={own}><span className="sr-only">{own ? 'You' : lane.name}</span>{item.body && <p>{item.body}</p>}
+      {days.map(({ day, items: dayItems, start }) => <div className="messages-day" key={day}>
+        <div className="collab-date"><motion.span initial={reducedMotion ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }} transition={{ duration: 0.24 }}>{day}</motion.span></div>
+        {dayItems.map((item, index) => {
+          const own = item.sender_id === account?.id
+          const first = !index || item.sender_id !== dayItems[index - 1].sender_id
+          const time = new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          return <motion.article key={item.id} className="collab-bubble" data-own={own} data-first={first} title={time}
+            initial={!reducedMotion && start + index >= items.length - 5 ? { opacity: 0, y: 8, x: own ? 6 : -6 } : false}
+            animate={{ opacity: 1, x: 0, y: 0 }} transition={{ duration: 0.25 }}>
+            <span className="sr-only">{own ? 'You' : lane.name}</span>{item.body && <p>{item.body}</p>}
             {item.attachment && <FileCard item={item.attachment} lane={lane} role={role} add={() => { shareChoice.current = false; setConfirm({ file: item.attachment }) }} />}
-            <time dateTime={item.created_at}>{new Date(item.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</time></article></Fragment>
-      })}
+            <time dateTime={item.created_at}>{time}</time></motion.article>
+        })}
+      </div>)}
       {checks.map(check => <EvidenceCard key={check.id} value={check} lane={lane} role={role} files={files} documents={documents.data ?? []} busy={busy} action={action} />)}
       {observations.map(item => <article key={item.id} className="collab-request"><h3>{item.correction ? 'Suggested correction' : 'Shared advocate observation'}</h3>
         <p>{item.name} · {formatDate(item.created_at)}</p><p>{item.body}</p>
@@ -201,11 +233,12 @@ function Conversation({ lane, role, draft: stored, setDraft, back, changed }: {
         }}><label>Response<textarea name="body" required maxLength={5000} /></label>
           <label>Share a case record<select name="document"><option value="">No attachment</option>{documents.data?.map(file => <option key={file.id} value={file.id}>{file.original_name}</option>)}</select></label>
           <button type="submit" className="button button-outline button-small" disabled={busy}>Submit response</button></form>}</article>)}
-      {!items.length && !checks.length && !legacy.length && history && <p className="muted">No messages yet.</p>}
-    </div>
+      {!items.length && !checks.length && !legacy.length && history && <EmptyConversation>No messages yet.</EmptyConversation>}
+      </div>
+    </div><ScrollToLatest stream={stream} /></div>
     <div className="collab-composer">
       {notice && <p role="status">{notice}</p>}
-      {!denied && messages && <form onSubmit={event => { event.preventDefault(); void send() }}>
+      {!denied && messages && <form className="messages-compose-card" onSubmit={event => { event.preventDefault(); void send() }}>
         <label><span className="sr-only">Message</span><textarea rows={2} value={draft.text} maxLength={draft.file ? 1800 : 5000} disabled={busy}
           placeholder="Write a message…" onChange={event => modify({ text: event.target.value })} onKeyDown={event => {
             if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) { event.preventDefault(); void send() }
@@ -220,8 +253,8 @@ function Conversation({ lane, role, draft: stored, setDraft, back, changed }: {
         {(draft.file || draft.document) && <div className="collab-inline"><FileText size={16} />{draft.file?.name || documents.data?.find(file => file.id === draft.document)?.original_name}
           <button type="button" className="text-link" disabled={busy} onClick={() => modify({ file: undefined, document: '' })}>Remove</button></div>}
         {progress !== undefined && <progress aria-label="Upload progress" value={progress} max={1} />}
-        <div className="phase-actions"><button type="button" className="button button-outline button-small" aria-expanded={attach} onClick={() => setAttach(!attach)}><Paperclip size={16} /> Attach</button>
-          <button type="submit" className="button button-primary button-small" disabled={busy || !(draft.text.trim() || draft.document || draft.file)}><Send size={16} /> Send</button></div>
+        <div className="phase-actions messages-compose-actions"><button type="button" className="button button-outline button-small messages-attach" aria-expanded={attach} onClick={() => setAttach(!attach)}><Paperclip size={16} aria-hidden="true" /> Attach</button>
+          <button type="submit" className="button button-primary button-small messages-send" disabled={busy || !(draft.text.trim() || draft.document || draft.file)}><Send size={16} aria-hidden="true" /> Send</button></div>
       </form>}
       {role === 'advocate' && evidence && <button type="button" className="text-link w-fit" aria-expanded={ask} onClick={() => setAsk(!ask)}>{ask ? 'Close evidence request form' : 'Request evidence'}</button>}
       {role === 'advocate' && messages && !denied && <button type="button" className="text-link w-fit" aria-expanded={observe} onClick={() => setObserve(!observe)}>Share an observation</button>}
@@ -283,7 +316,7 @@ function SharedCaseInformation({ caseId, inviteId }: { caseId: string; inviteId:
 function FileCard({ item, lane, role, add }: { item: Attachment; lane: Lane; role: PortalRole; add: () => void }) {
   const href = item.case_record ? `/api/cases/${lane.case_id}/documents/${item.id}/download` : '/api' + lanePath(lane) + '/files/' + item.id
   const document = item.case_record ? item.id : item.document_id
-  return <div className="collab-file"><p className="collab-inline"><FileText size={16} /><strong>{item.name}</strong></p>
+  return <div className="collab-file messages-file-card"><p className="collab-inline"><span className="messages-file-icon" aria-hidden="true"><FileText size={16} /></span><strong>{item.name}</strong></p>
     <small>{item.type} · {Math.max(1, Math.ceil(item.size / 1024))} KB · {item.case_record ? 'Case record' : 'Conversation attachment'}</small>
     <div className="phase-actions"><a className="text-link" href={href} download>Download</a>
       {!item.case_record && /^(application\/pdf|image\/|text\/plain)/.test(item.type) && <a className="text-link" href={href + '?preview=true'} target="_blank" rel="noreferrer">Preview</a>}

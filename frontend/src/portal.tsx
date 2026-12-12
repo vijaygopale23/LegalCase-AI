@@ -10,6 +10,7 @@ import { useSession } from './session'
 import { Brand, Feedback } from './ui'
 import { CitizenSession, useCitizenSession } from './citizen-session'
 import { AdvocateSession, useAdvocateInbox } from './professional/advocate-session'
+import { AccountTopbarAvatar } from './components/settings-ui/topbar-avatar'
 import './citizen-design.css'
 import './professional/portal-design.css'
 
@@ -112,7 +113,7 @@ function PortalShell({ role, unread = 0, pending = 0, largeText = false }: { rol
         aria-label={collapsed ? 'Expand sidebar' : 'Collapse sidebar'} aria-controls="portal-nav" aria-expanded={!collapsed}
         onClick={() => setCollapsed(!collapsed)}>{collapsed ? <PanelLeftOpen size={19} /> : <PanelLeftClose size={19} />}</button>}
         <span>{portal ? activeLink : titles[role]}</span></div>{portal ? <NavLink className="account-inline" to={base + '/settings'} aria-label="Account settings">
-          <span className="avatar" aria-hidden="true">{account?.name.trim().slice(0, 1).toUpperCase()}</span><span>{account?.name}</span>
+          <AccountTopbarAvatar account={account} /><span>{account?.name}</span>
           {!citizen && <VerificationStatus verified={account?.verification_status === 'verified'} rejected={account?.verification_status === 'rejected'} />}</NavLink> :
           <div className="account-inline"><span className="avatar" aria-hidden="true">{account?.name.trim().slice(0, 1).toUpperCase()}</span><span>{account?.name}</span></div>}</header>
       <main className="portal-content" id="workspace-content" tabIndex={-1}>
