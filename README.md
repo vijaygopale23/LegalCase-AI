@@ -68,7 +68,7 @@ flowchart TD
     C4 -. Communication .-> A3
 ```
 
-<!-- Maintainer: place the 16 PNG files in docs/images/. Each image is initially commented out to avoid broken links. Remove the comment markers around each image as you add it. Use fictional data only. -->
+<!-- Maintainer: place all 16 PNG files in docs/images/ using the exact filenames below. Use fictional data only. -->
 
 ### 🌐 Public Website
 
@@ -76,9 +76,7 @@ flowchart TD
 
 Discover the platform and choose a citizen or advocate workspace.
 
-<!--
 ![Homepage — LegalCase-AI](docs/images/homepage.png)
--->
 
 ---
 
@@ -88,57 +86,43 @@ Discover the platform and choose a citizen or advocate workspace.
 
 View case progress, recent activity and suggested next actions.
 
-<!--
 ![Dashboard — LegalCase-AI](docs/images/citizen-dashboard.png)
--->
 
 #### 02. My Cases
 
 Review case facts, documents, evidence and progress.
 
-<!--
 ![My Cases — LegalCase-AI](docs/images/citizen-my-cases.png)
--->
 
 #### 03. New Case
 
 Describe a dispute and begin intelligent case preparation.
 
-<!--
 ![New Case — LegalCase-AI](docs/images/citizen-new-case.png)
--->
 
 #### 04. Legal Aid
 
 Ask legal questions and inspect source-linked guidance.
 
-<!--
 ![Legal Aid — LegalCase-AI](docs/images/citizen-legal-aid.png)
--->
 
 #### 05. Find an Advocate
 
 Explore expertise-based advocate recommendations.
 
-<!--
 ![Find an Advocate — LegalCase-AI](docs/images/citizen-find-advocate.png)
--->
 
 #### 06. Messages
 
 Communicate and exchange permitted case records.
 
-<!--
 ![Messages — LegalCase-AI](docs/images/citizen-messages.png)
--->
 
 #### 07. Settings
 
 Manage profile and account preferences.
 
-<!--
 ![Settings — LegalCase-AI](docs/images/citizen-settings.png)
--->
 
 ---
 
@@ -148,65 +132,49 @@ Manage profile and account preferences.
 
 Review cases, client requests and professional tools.
 
-<!--
 ![Dashboard — LegalCase-AI](docs/images/advocate-dashboard.png)
--->
 
 #### 02. My Cases
 
 Explore evidence analysis, investigation and interactive knowledge graphs.
 
-<!--
 ![My Cases — LegalCase-AI](docs/images/advocate-my-cases.png)
--->
 
 #### 03. New Case
 
 Start an independent matter from a description or documents.
 
-<!--
 ![New Case — LegalCase-AI](docs/images/advocate-new-case.png)
--->
 
 #### 04. Client Requests
 
 Review incoming requests and manage scoped case sharing.
 
-<!--
 ![Client Requests — LegalCase-AI](docs/images/advocate-client-requests.png)
--->
 
 #### 05. Messages
 
 Communicate with clients and exchange authorized documents.
 
-<!--
 ![Messages — LegalCase-AI](docs/images/advocate-messages.png)
--->
 
 #### 06. Legal Research
 
 Research registered legal sources with Hybrid RAG and explainable retrieval.
 
-<!--
 ![Legal Research — LegalCase-AI](docs/images/advocate-legal-research.png)
--->
 
 #### 07. Drafting Studio
 
 Prepare, edit and review legal drafts for PDF or DOCX export.
 
-<!--
 ![Drafting Studio — LegalCase-AI](docs/images/advocate-drafting-studio.png)
--->
 
 #### 08. Settings
 
 Manage professional profile, expertise and account preferences.
 
-<!--
 ![Settings — LegalCase-AI](docs/images/advocate-settings.png)
--->
 
 ---
 
@@ -214,19 +182,18 @@ Manage professional profile, expertise and account preferences.
 ## 🔎 How it works
 
 ```mermaid
-graph TD
-    A[Case description and documents] --> B[Extract facts and dates]
-    B --> C[Compare claims with evidence]
-    C --> D[Timeline and evidence gaps]
-    C --> E[Issue matrix and mind map]
-    F[Legal question and case facts] --> G[Search legal knowledge base]
-    G --> H[Answer with legal citations]
-    D --> I[Review next steps and draft]
+flowchart TD
+    A["Case description and documents"] --> B["Extract dates, amounts and claims"]
+    B --> C["Compare claims with records"]
+    C --> D["Timeline and evidence gaps"]
+    C --> E["Issue matrix and mind map"]
+    F["Question and permitted case facts"] --> G["Search registered laws and judgments"]
+    G --> H["Answer with source passages"]
+    D --> I["Review next steps and draft"]
     E --> I
     H --> I
-    I --> J[Approve and export documents]
+    I --> J["Approve and export PDF or DOCX"]
 ```
-
 
 **When a new document arrives**, the system checks which findings it affects. For example, a diagnostic report can change how a warranty denial is assessed. An earlier professional review stays available for reconsideration, and an affected report must be reviewed again before approved export.
 
