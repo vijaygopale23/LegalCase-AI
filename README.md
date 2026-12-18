@@ -68,7 +68,7 @@ flowchart TD
     C4 -. Communication .-> A3
 ```
 
-<!-- Maintainer: place all 16 PNG files in docs/images/ using the exact filenames below. Use fictional data only. -->
+<!-- Maintainer: place all walkthrough PNG files in docs/images/ using the exact filenames below. Use fictional data only. -->
 
 ### 🌐 Public Website
 
@@ -93,6 +93,8 @@ View case progress, recent activity and suggested next actions.
 Review case facts, documents, evidence and progress.
 
 ![My Cases — LegalCase-AI](docs/images/citizen-my-cases.png)
+
+![Citizen case workspace — LegalCase-AI](docs/images/Citizen-case_worplace.png)
 
 #### 03. New Case
 
@@ -139,6 +141,8 @@ Review cases, client requests and professional tools.
 Explore evidence analysis, investigation and interactive knowledge graphs.
 
 ![My Cases — LegalCase-AI](docs/images/advocate-my-cases.png)
+
+![Advocate case workspace — LegalCase-AI](docs/images/Advocate-case_worplace.png)
 
 #### 03. New Case
 
