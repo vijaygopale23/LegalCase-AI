@@ -11,15 +11,9 @@ A workspace for citizens and advocates working with selected Indian laws and jud
 ![SQLite](https://img.shields.io/badge/Storage-SQLite-183754?style=flat-square&logo=sqlite)
 ![MiniLM](https://img.shields.io/badge/Explainable_AI-MiniLM-2454CD?style=flat-square)
 
-[Example case](#example-case) · [Portals](#portals) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Contribute](#contribute)
+[Example case](#example-case) · [Portals](#portals) · [Screenshots](#walkthrough) · [How it works](#how-it-works) · [Tech stack](#tech-stack) · [Quick start](#quick-start) · [Contribute](#contribute)
 
 </div>
-
-<!-- HERO SCREENSHOT
-Save a wide screenshot of the homepage as docs/images/homepage.png.
-Remove this comment block and keep the image line below.
-![LegalCase-AI homepage with citizen and advocate entry points](docs/images/homepage.png)
--->
 
 ## 🏠 A ₹30,000 deposit and two different dates
 <a name="example-case"></a>
@@ -52,36 +46,187 @@ The tenant can share selected records with an advocate. The advocate can inspect
 
 **Shared workspace** · A citizen chooses what to share. Once the advocate accepts, both can exchange messages, send files and track evidence requests. Adding a chat attachment to the case and sharing the resulting case document are separate actions.
 
-<!-- SCREENSHOT GALLERY
-Add screenshots with fictional data to docs/images/ using the filenames below.
-Delete the opening instructions and closing comment marker to display this gallery.
+<a name="walkthrough"></a>
+## 📸 Website walkthrough
 
-### 📸 Inside LegalCase-AI
+Follow the public entry point into either workspace. The pages below are presented in sidebar order; users can navigate between them freely.
 
-| Citizen dashboard | Advocate evidence map |
-| :---: | :---: |
-| ![Citizen dashboard showing the next action and evidence readiness](docs/images/citizen-dashboard.png) | ![Advocate mind map connecting claims to evidence](docs/images/advocate-map.png) |
-| **Explainable legal research** | **Drafting Studio** |
-| ![Phrase contributions for a selected legal passage](docs/images/research-xai.png) | ![Drafting Studio editor and PDF preview](docs/images/drafting-studio.png) |
+```mermaid
+flowchart TD
+    H[Homepage] --> C[Citizen dashboard]
+    H --> A[Advocate dashboard]
+    C --> C1[My Cases / New Case]
+    C --> C2[Legal Aid]
+    C --> C3[Find an Advocate]
+    C --> C4[Messages / Settings]
+    A --> A1[My Cases / New Case]
+    A --> A2[Client Requests]
+    A --> A3[Messages]
+    A --> A4[Legal Research / Drafting Studio]
+    A --> A5[Settings]
+    C3 -. Case sharing .-> A2
+    C4 -. Communication .-> A3
+```
 
+<!-- Maintainer: place the 16 PNG files in docs/images/. Each image is initially commented out to avoid broken links. Remove the comment markers around each image as you add it. Use fictional data only. -->
+
+### 🌐 Public Website
+
+#### 01. Homepage
+
+Discover the platform and choose a citizen or advocate workspace.
+
+<!--
+![Homepage — LegalCase-AI](docs/images/homepage.png)
 -->
+
+---
+
+### 👤 Citizen Portal
+
+#### 01. Dashboard
+
+View case progress, recent activity and suggested next actions.
+
+<!--
+![Dashboard — LegalCase-AI](docs/images/citizen-dashboard.png)
+-->
+
+#### 02. My Cases
+
+Review case facts, documents, evidence and progress.
+
+<!--
+![My Cases — LegalCase-AI](docs/images/citizen-my-cases.png)
+-->
+
+#### 03. New Case
+
+Describe a dispute and begin intelligent case preparation.
+
+<!--
+![New Case — LegalCase-AI](docs/images/citizen-new-case.png)
+-->
+
+#### 04. Legal Aid
+
+Ask legal questions and inspect source-linked guidance.
+
+<!--
+![Legal Aid — LegalCase-AI](docs/images/citizen-legal-aid.png)
+-->
+
+#### 05. Find an Advocate
+
+Explore expertise-based advocate recommendations.
+
+<!--
+![Find an Advocate — LegalCase-AI](docs/images/citizen-find-advocate.png)
+-->
+
+#### 06. Messages
+
+Communicate and exchange permitted case records.
+
+<!--
+![Messages — LegalCase-AI](docs/images/citizen-messages.png)
+-->
+
+#### 07. Settings
+
+Manage profile and account preferences.
+
+<!--
+![Settings — LegalCase-AI](docs/images/citizen-settings.png)
+-->
+
+---
+
+### ⚖️ Advocate Portal
+
+#### 01. Dashboard
+
+Review cases, client requests and professional tools.
+
+<!--
+![Dashboard — LegalCase-AI](docs/images/advocate-dashboard.png)
+-->
+
+#### 02. My Cases
+
+Explore evidence analysis, investigation and interactive knowledge graphs.
+
+<!--
+![My Cases — LegalCase-AI](docs/images/advocate-my-cases.png)
+-->
+
+#### 03. New Case
+
+Start an independent matter from a description or documents.
+
+<!--
+![New Case — LegalCase-AI](docs/images/advocate-new-case.png)
+-->
+
+#### 04. Client Requests
+
+Review incoming requests and manage scoped case sharing.
+
+<!--
+![Client Requests — LegalCase-AI](docs/images/advocate-client-requests.png)
+-->
+
+#### 05. Messages
+
+Communicate with clients and exchange authorized documents.
+
+<!--
+![Messages — LegalCase-AI](docs/images/advocate-messages.png)
+-->
+
+#### 06. Legal Research
+
+Research registered legal sources with Hybrid RAG and explainable retrieval.
+
+<!--
+![Legal Research — LegalCase-AI](docs/images/advocate-legal-research.png)
+-->
+
+#### 07. Drafting Studio
+
+Prepare, edit and review legal drafts for PDF or DOCX export.
+
+<!--
+![Drafting Studio — LegalCase-AI](docs/images/advocate-drafting-studio.png)
+-->
+
+#### 08. Settings
+
+Manage professional profile, expertise and account preferences.
+
+<!--
+![Settings — LegalCase-AI](docs/images/advocate-settings.png)
+-->
+
+---
 
 <a name="how-it-works"></a>
 ## 🔎 How it works
 
 ```mermaid
-flowchart TD
-    A["Case description and documents"] --> B["Extract dates, amounts and claims"]
-    B --> C["Compare claims with records"]
-    C --> D["Timeline and evidence gaps"]
-    C --> E["Issue matrix and mind map"]
-    F["Question and permitted case facts"] --> G["Search registered laws and judgments"]
-    G --> H["Answer with source passages"]
-    D --> I["Review next steps and draft"]
+graph TD
+    A[Case description and documents] --> B[Extract facts and dates]
+    B --> C[Compare claims with evidence]
+    C --> D[Timeline and evidence gaps]
+    C --> E[Issue matrix and mind map]
+    F[Legal question and case facts] --> G[Search legal knowledge base]
+    G --> H[Answer with legal citations]
+    D --> I[Review next steps and draft]
     E --> I
     H --> I
-    I --> J["Approve and export PDF or DOCX"]
+    I --> J[Approve and export documents]
 ```
+
 
 **When a new document arrives**, the system checks which findings it affects. For example, a diagnostic report can change how a warranty denial is assessed. An earlier professional review stays available for reconsideration, and an affected report must be reviewed again before approved export.
 
@@ -112,20 +257,28 @@ A positive contribution means a phrase made that passage a closer semantic match
 
 | Layer | Technologies | Role |
 | --- | --- | --- |
-| Web application | React, TypeScript, Vite, React Router, CSS, Lucide | Citizen and advocate interfaces |
+| Web application | React, TypeScript, Vite, React Router, Tailwind CSS, Lucide | Citizen and advocate interfaces |
 | Backend | Python, FastAPI, Uvicorn | Case workflows, permissions and APIs |
 | Storage and access | SQLite, private file storage, JWT, Argon2id | Case records, documents, revocable sessions and password hashing |
 | Legal search | BM25, MiniLM, ONNX Runtime, NumPy | Keyword and semantic retrieval over registered sources |
 | Evidence graph | NetworkX, React Flow | Build and display relationships between claims and records |
 | Explainability | Sampled Shapley values, sentence removal, what-if comparisons | Inspect source matches and classification changes |
-| Document exports | ReportLab, python-docx | PDF reports and editable Word documents |
+| Document intake | PyMuPDF, Tesseract OCR, OOXML parsing | Extract text from PDFs, scans and Word files |
+| Document exports | ReportLab, OOXML DOCX generation | PDF reports and editable Word documents |
 | Optional AI service | Google Gemini | Order local guidance for approved fictional Legal Aid prompts with consent |
 | Quality checks | pytest, ESLint, TypeScript, Chromium | Backend tests, code checks and browser workflows |
 
 <a name="quick-start"></a>
 ## 🚀 Quick start
 
-From a local copy of the repository on **Windows**, open PowerShell in the folder containing `setup.cmd` and `start.cmd`. Have Python, Node.js and npm available.
+Clone the repository on **Windows**:
+
+```powershell
+git clone https://github.com/vijaygopale23/LegalCase-AI-new.git
+cd LegalCase-AI-new
+```
+
+Then open PowerShell in the folder containing `setup.cmd` and `start.cmd`. Have Python, Node.js and npm available.
 
 **1. Run the initial setup.**
 
