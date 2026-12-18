@@ -245,8 +245,8 @@ A positive contribution means a phrase made that passage a closer semantic match
 Clone the repository on **Windows**:
 
 ```powershell
-git clone https://github.com/vijaygopale23/LegalCase-AI-new.git
-cd LegalCase-AI-new
+git clone https://github.com/vijaygopale23/LegalCase-AI.git
+cd LegalCase-AI
 ```
 
 Then open PowerShell in the folder containing `setup.cmd` and `start.cmd`. Have Python, Node.js and npm available.
